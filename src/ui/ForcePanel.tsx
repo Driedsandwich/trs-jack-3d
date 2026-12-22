@@ -48,8 +48,8 @@ export function ForcePanel() {
         aria-label="挿抜力曲線"
         style={{ display: 'block', cursor: 'crosshair' }}
         onClick={(e) => {
-          const r = (e.target as SVGElement).ownerSVGElement?.getBoundingClientRect()
-          if (!r) return
+          // target は余白を押すと svg 自身になり、ownerSVGElement が null になる
+          const r = e.currentTarget.getBoundingClientRect()
           const t = ((e.clientX - r.left) / r.width) * W
           const d = xMin + ((t - pad.l) / (W - pad.l - pad.r)) * (xMax - xMin)
           setDepth(d)

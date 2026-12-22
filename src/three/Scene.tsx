@@ -261,6 +261,11 @@ function useAxialDrag(controls: React.RefObject<OrbitControlsImpl | null>) {
 
       const move = (me: PointerEvent) => {
         if (me.pointerId !== pointerId && pointerId !== -1) return
+        // 窓の外で離すと pointerup が届かないことがある。ボタンの離れた移動が来たら、そこで終える
+        if (me.pointerType === 'mouse' && me.buttons === 0) {
+          up(me)
+          return
+        }
         if (len2 < 1e-8) return // 軸方向を真正面から見ている: ドラッグ不能
         const dx = (2 * (me.clientX - startX)) / size.width
         const dy = (-2 * (me.clientY - startY)) / size.height
