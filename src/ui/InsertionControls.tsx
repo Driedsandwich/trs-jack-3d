@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAppStore, useModel } from '../store/useAppStore'
 import { useEvaluation } from '../store/useEvaluation'
 
@@ -22,15 +22,15 @@ export function InsertionControls() {
   const max = model.fullDepthMm
 
   // キーボード操作
+  const clicked = useRef<Element | null>(null)
   useEffect(() => {
     // マウスで押したボタンには焦点が残る。その後の Space は、今までどおり自動挿入・一時停止に使う
     // （:focus-visible はキーを押した時点で立つので、見分けに使えない）
-    let clicked: Element | null = null
     const onPointerDown = (e: PointerEvent) => {
-      clicked = (e.target as Element | null)?.closest('button, summary') ?? null
+      clicked.current = (e.target as Element | null)?.closest('button, summary') ?? null
     }
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Tab') clicked = null
+      if (e.key === 'Tab') clicked.current = null
       const t = e.target as HTMLElement | null
       const button = t?.closest?.('button, summary')
       if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA')) return
@@ -56,7 +56,7 @@ export function InsertionControls() {
           break
         case ' ':
           // Tab で選んだボタンの上の Space は、そのボタンを押す操作として残す
-          if (button && button !== clicked) return
+          if (button && button !== clicked.current) return
           e.preventDefault()
           if (useAppStore.getState().animating === 'none') useAppStore.getState().autoInsert()
           else useAppStore.getState().togglePause()
