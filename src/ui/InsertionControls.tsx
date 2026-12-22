@@ -23,8 +23,16 @@ export function InsertionControls() {
 
   // キーボード操作
   useEffect(() => {
+    // マウスで押したボタンには焦点が残る。その後の Space は、今までどおり自動挿入・一時停止に使う
+    // （:focus-visible はキーを押した時点で立つので、見分けに使えない）
+    let clicked: Element | null = null
+    const onPointerDown = (e: PointerEvent) => {
+      clicked = (e.target as Element | null)?.closest('button, summary') ?? null
+    }
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') clicked = null
       const t = e.target as HTMLElement | null
+      const button = t?.closest?.('button, summary')
       if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA')) return
       const fine = e.altKey ? 0.01 : e.shiftKey ? 0.5 : step
       switch (e.key) {
@@ -47,6 +55,8 @@ export function InsertionControls() {
           setDepth(max)
           break
         case ' ':
+          // Tab で選んだボタンの上の Space は、そのボタンを押す操作として残す
+          if (button && button !== clicked) return
           e.preventDefault()
           if (useAppStore.getState().animating === 'none') useAppStore.getState().autoInsert()
           else useAppStore.getState().togglePause()
@@ -60,8 +70,12 @@ export function InsertionControls() {
           break
       }
     }
+    window.addEventListener('pointerdown', onPointerDown, true)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('pointerdown', onPointerDown, true)
+      window.removeEventListener('keydown', onKey)
+    }
   }, [nudge, setDepth, step, min, max])
 
   const pct = model.toPercent(depthMm)

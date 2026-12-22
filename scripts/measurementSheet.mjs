@@ -21,8 +21,22 @@ const SHEET = 'docs/measurements/SHEET_L_POINT.md'
 
 // --------------------------------------------------------------- 判定
 
+/** 記入済みの 1 件を読む。読めないときは、直し方が分かる言葉で終える */
+function readRecord(path) {
+  try {
+    // メモ帳などで保存すると先頭に BOM が付き、JSON.parse が落ちる
+    const rec = JSON.parse(readFileSync(resolve(ROOT, path), 'utf8').replace(/^\uFEFF/, ''))
+    if (rec === null || typeof rec !== 'object' || Array.isArray(rec)) throw new Error('1 件分の { … } ではありません')
+    return rec
+  } catch (e) {
+    console.log(`記入済みシートを読めません: ${path}\n    - ${e.message}`)
+    console.log('\n**不合格。**ファイルの場所と、JSON の形（カンマ・引用符）を確かめてください。')
+    process.exit(1)
+  }
+}
+
 function checkFile(path) {
-  const rec = read(path)
+  const rec = readRecord(path)
   const ajv = new Ajv({ allErrors: true, strict: false })
   const schema = read('schemas/measurement-record.v1.schema.json')
   const validate = ajv.compile(schema.properties.records.items)
