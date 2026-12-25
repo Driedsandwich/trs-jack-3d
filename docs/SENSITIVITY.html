@@ -197,7 +197,7 @@
 <p>README や REPORT に載せている深さの数字は、<strong>帰線接点の位置とパッド幅を 現在の仮定値に固定したときの値</strong>です。次の幅を持つと読んでください。</p>
 <div class="tw"><table><thead><tr><th>事象</th><th class="num">既定値</th><th>幅</th></tr></thead><tbody><tr><td>Ring↔Sleeve 橋絡が始まる</td><td class="num">11.76 mm</td><td><strong>6.96〜13.14 mm</strong></td></tr><tr><td>Ring 側ブレーク接点が開く</td><td class="num">8.05 mm</td><td><strong>8.00〜12.33 mm</strong>（0.4 以上では開かない）</td></tr><tr><td>挿入ピーク力</td><td class="num">5.27 N</td><td><strong>1.5〜11.2 N</strong>（校正係数を固定して。§3-4）</td></tr></tbody></table></div>
 <p>一方、<strong>次のことは幅を持ちません。</strong></p>
-<ul><li>挿入の途中で、帰線接点がプラグの Tip 導体・Ring 導体の上を順に通過する</li><li>その過程で、Ring↔Sleeve の橋絡が起きる（ただし minOverlap が 0.10 以上なら起きない）</li><li><strong>Tip↔Ring の橋絡は起きない</strong>（公称寸法のモデルでは。§6-1 参照）</li><li>ブレーク接点が開くのは、正しい結線が完成するより前である</li></ul>
+<ul><li>挿入の途中で、帰線接点がプラグの Tip 導体・Ring 導体の上を順に通過する</li><li>その過程で、Ring↔Sleeve の橋絡が起きる（ただし minOverlap が 0.10 以上か、帰線接点のパッド幅が 0.72 mm 未満なら起きない。§3-3 の式を参照）</li><li><strong>Tip↔Ring の橋絡は起きない</strong>（公称寸法のモデルでは。§6-1 参照）</li><li>ブレーク接点が開くのは、正しい結線が完成するより前である（ただし開くしきい値が 0.4 以上では一度も開かない）</li></ul>
 <p><strong>「何が起きるか」はほぼ決まっていて、「何 mm で起きるか」が決まっていない</strong>、という状態です。</p>
 <hr>
 <h2 id="s5">6. この解析の限界</h2>
