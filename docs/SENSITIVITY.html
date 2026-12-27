@@ -198,7 +198,7 @@
 <div class="tw"><table><thead><tr><th>事象</th><th class="num">既定値</th><th>幅</th></tr></thead><tbody><tr><td>Ring↔Sleeve 橋絡が始まる</td><td class="num">11.76 mm</td><td><strong>6.96〜13.14 mm</strong></td></tr><tr><td>Ring 側ブレーク接点が開く</td><td class="num">8.05 mm</td><td><strong>8.00〜12.33 mm</strong>（0.4 以上では開かない）</td></tr><tr><td>挿入ピーク力</td><td class="num">5.27 N</td><td><strong>1.5〜11.2 N</strong>（校正係数を固定して。§3-4）</td></tr></tbody></table></div>
 <p>一方、<strong>次のことは幅を持ちません。</strong></p>
 <ul><li>挿入の途中で、帰線接点がプラグの Tip 導体・Ring 導体の上を順に通過する</li><li><strong>Tip↔Ring の橋絡は起きない</strong>（公称寸法のモデルでは。§6-1 参照）</li><li>ブレーク接点が開くのは、正しい結線が完成するより前である（ただし開くしきい値が 0.4 以上では一度も開かない）</li></ul>
-<p>Ring↔Sleeve の橋絡は、起きるかどうかも仮定で変わります。minOverlap が 0.10 以上か、帰線接点のパッド幅が 0.72 mm 未満なら起きません（§3-3 の式を参照）。</p>
+<p>Ring↔Sleeve の橋絡は、起きるかどうかも仮定で変わります。帰線接点のパッド幅が <code>0.70 mm + 2 × minOverlap</code> を超えないと起きません（§3-3）。既定のパッド幅 0.90 mm なら minOverlap を 0.10 mm 以上にしたとき、既定の minOverlap 0.01 mm ならパッド幅が 0.72 mm 以下のときです。</p>
 <p><strong>「何が起きるか」はほぼ決まっていて、「何 mm で起きるか」が決まっていない</strong>、という状態です。</p>
 <hr>
 <h2 id="s5">6. この解析の限界</h2>
@@ -219,7 +219,7 @@
 <p>公称の直径差は 0.30 mm、図面が許す最悪でも 0.23 mm なので、 <strong>破綻線 0.090 mm までは 2.5 倍以上の隔たりがあります。</strong></p>
 <p><strong>実物のプラグ外径を測っていないので、どの行にいるのか分かりません。</strong> ノギス 1 本・30 秒で決まるので、 <a href="VERIFICATION_PLAN.md">VERIFICATION_PLAN.md</a> <strong>§1-1</strong> として独立させ、 LED 回路を使う決着実験（§1-2）より前に置きました （→ <a href="../UNKNOWNS.md">UNKNOWNS.md</a> §4-1b）。</p>
 <h3>6-2. その他</h3>
-<ul><li>走査で窓を挟み込む段は 0.002 mm 刻みです。<strong>これより狭い窓は取りこぼします。</strong></li><li>4極は <strong>CTIA プラグ × 4極ジャック</strong>を主対象にしました。OMTP は形状が完全に同一で 機能割当だけが違うので、幾何の結論はそのまま当てはまります。</li><li>力のモデル（<code>force.*</code>）は §3-4 で振りました。ただし振ったのは 8 件で、 <strong><code>calibrationScale</code> は固定</strong>しています（純粋な倍率なので同時に振っても情報が増えないため）。 同時振りは 2 水準の全組み合わせなので、<strong>内側に非単調な山があれば取りこぼします</strong>。</li><li><code>jack.contact.*.freeRadius</code> は DERIVED なので振っていません。橋絡の結論には効きませんが、 イベントの深さには効きます。</li><li><strong>これは実物の検証ではありません。</strong> モデルの内部で、仮定をどう選び直しても 結論が変わらないことを確かめただけです。実物との照合は依然として <a href="VERIFICATION_PLAN.md">VERIFICATION_PLAN.md</a> の手順が必要です。</li></ul>
+<ul><li>走査で窓を挟み込む段は 0.002 mm 刻みです。<strong>これより狭い窓は取りこぼします。</strong></li><li>4極は <strong>CTIA プラグ × 4極ジャック</strong>を主対象にしました。OMTP は形状が完全に同一で 機能割当だけが違うので、幾何の結論はそのまま当てはまります。</li><li>力のモデル（<code>force.*</code>）は §3-4 で振りました。ただし振ったのは 8 件で、 <strong><code>calibrationScale</code> は固定</strong>しています（純粋な倍率なので同時に振っても情報が増えないため）。 同時振りは 2 水準の全組み合わせなので、<strong>内側に非単調な山があれば取りこぼします</strong>。</li><li><code>jack.contact.*.freeRadius</code> は DERIVED なので振っていません。橋絡の結論には効きませんが、 イベントの深さには効きます。</li><li><strong>これは実物の検証ではありません。</strong> モデルの内部で、仮定を振って 何が変わり何が変わらないかを調べただけです。実物との照合は依然として <a href="VERIFICATION_PLAN.md">VERIFICATION_PLAN.md</a> の手順が必要です。</li></ul>
 <hr>
 <h2 id="s6">7. 初版の何が間違っていたか</h2>
 <p>独立した 8 体の検証で、初版の主張 6 件のうち <strong>3 件が反証</strong>されました。記録として残します。</p>
