@@ -10,7 +10,7 @@
  */
 
 import * as THREE from 'three'
-import type { ResolvedJack, ResolvedJackContact } from '../../model/resolve'
+import type { Dimensions, ResolvedJack, ResolvedJackContact } from '../../model/resolve'
 
 export const RADIAL_SEGMENTS = 48
 
@@ -179,10 +179,14 @@ export function buildContactSpring(
   opts: SpringBuildOptions,
 ): SpringGeometry {
   const xc = contact.axialCenterMm
-  const xr = contact.rootAxialMm
   const rFree = contact.freeRadiusMm
   const halfPad = contact.padWidthMm / 2
 
+  // 4極の既定値では端子がパッドの真上にあり、端子を支点にすると腕の長さが 0 になる。
+  // 描画専用の近似として、パッドの奥にリードインと同じ長さの腕を描き、
+  // 固定リードを端子から支点まで延ばす。接触位置と端子位置は動かさない。
+  const root = contact.rootAxialMm
+  const xr = root === xc ? xc + halfPad + opts.leadInLengthMm : root
   if (xr <= xc) {
     throw new Error(
       `接点 ${contact.id}: 根元 (${xr}) は接触点 (${xc}) より奥になければならない`,
@@ -228,8 +232,8 @@ export function buildContactSpring(
   }
 
   const lead = {
-    geometry: new THREE.BoxGeometry(0.8, 0.5, opts.widthMm * 0.8),
-    x: xr,
+    geometry: new THREE.BoxGeometry(0.8 + (xr - root), 0.5, opts.widthMm * 0.8),
+    x: (root + xr) / 2,
     r: opts.rootRadiusMm + opts.thicknessMm / 2,
   }
 
@@ -267,7 +271,7 @@ export interface TerminalGeometry {
 
 /**
  * 端子の 3D 位置。図面の基板レイアウト図に記載された実位置を使う
- * (jack.pinN.axial は前面基準面から、jack.pinN.lateral は軸中心から)。
+ * (軸位置は前面基準面から、横位置は軸中心から)。
  *
  * 2026-07-31 まで 2.5mm の等間隔で並べていた。実位置がデータ層にあるのに
  * 使っていなかったため、「端子3 が軸の左 (−5.05) にあるから Tip 接点は
@@ -275,15 +279,27 @@ export interface TerminalGeometry {
  *
  * 位置の分からない端子だけは、従来どおり等間隔で置いて外観を保つ。
  */
-export function buildTerminals(jack: ResolvedJack, pitchMm = 2.5): TerminalGeometry[] {
+export function buildTerminals(
+  jack: ResolvedJack,
+  pitchMm = 2.5,
+  trrsDimensions?: Dimensions,
+): TerminalGeometry[] {
   const n = jack.terminals.length
   const axisH = jack.housing.axisHeightFromPcbMm
   const startZ = -((n - 1) * pitchMm) / 2
-  // 軸位置はジャック前面基準。3D はハウジング前面 (= noseLengthMm) を原点に持つ。
+  // 端子も他の部品と同じく、ジャック前面基準面が X = 0。
   return jack.terminals.map((t, i) => {
     const g = new THREE.BoxGeometry(0.6, axisH + 1.5, 0.4)
-    const x = t.axialMm !== null ? t.axialMm - jack.noseLengthMm : jack.housing.depthMm * 0.35 + (i % 2) * 1.6
-    const z = t.lateralMm !== null ? t.lateralMm : startZ + i * pitchMm
+    let axial = t.axialMm
+    let lateral = t.lateralMm
+    if (trrsDimensions) {
+      // 4 極では同じ端子番号でも 3 極の位置を使わない。横位置は未定義。
+      const key = `trrs.jack.terminal.p${t.pin}.axialCenter`
+      axial = t.pin !== null && trrsDimensions.has(key) ? trrsDimensions.num(key) : null
+      lateral = null
+    }
+    const x = axial ?? jack.housing.depthMm * 0.35 + (i % 2) * 1.6
+    const z = lateral ?? startZ + i * pitchMm
     return {
       terminalId: t.id,
       geometry: g,

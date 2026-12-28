@@ -3,6 +3,10 @@
  */
 
 import { describe, expect, it } from 'vitest'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { applyProps } from '@react-three/fiber'
+import { Object3D, Vector3 } from 'three'
 import { buildModelWithOverrides, getModel } from '../src/data'
 import { DEFAULT_FAULTS, deterministicNoise, evaluateContact } from '../src/model/contact'
 import { sweep, extractEvents } from '../src/model/sweep'
@@ -14,6 +18,8 @@ import {
   plugRadiusAt,
   radiusAtLeastIntervals,
 } from '../src/model/resolve'
+import { useAppStore } from '../src/store/useAppStore'
+import { Plug } from '../src/three/Plug'
 
 const model = getModel('TRS|JACK-TRS')
 const F = DEFAULT_FAULTS
@@ -372,6 +378,34 @@ describe('故障モード (仕様 §12)', () => {
     // ずれ方向 (90deg) は Ring 側
     expect(ring(off).deflectionMm).toBeGreaterThan(ring(base).deflectionMm)
     expect(tip(off).deflectionMm).toBeLessThan(tip(base).deflectionMm)
+
+    // サーバー描画時に参照する初期状態を使い、描画ループなしで実際のグループ変換を照合する。
+    const initial = useAppStore.getInitialState()
+    const prev = { depthMm: initial.depthMm, faults: initial.faults, showLabels: initial.showLabels }
+    try {
+      initial.depthMm = model.fullDepthMm
+      initial.showLabels = false
+      for (const [offset, tilt, roll] of [[0.25, 0, 0], [0, 1.2, 0], [-0.1, -2, 90]]) {
+        initial.faults = { ...F, lateralOffsetMm: offset, tiltDeg: tilt, rotationDeg: roll }
+        const group = new Object3D()
+        function CapturePlug() {
+          applyProps(group, Plug({}).props)
+          return null
+        }
+        renderToStaticMarkup(createElement(CapturePlug))
+        const axis = new Vector3(1, 0, 0).applyQuaternion(group.quaternion)
+        const azimuth = model.contactCfg.misalignDirectionDeg * Math.PI / 180
+        expect(group.position.x).toBeCloseTo(initial.depthMm, 6)
+        for (const x of [0, ...model.jack.contacts.map((c) => c.axialCenterMm)]) {
+          const point = group.position.clone().addScaledVector(axis, (x - group.position.x) / axis.x)
+          const shift = offset + x * Math.tan(tilt * Math.PI / 180)
+          expect(point.y).toBeCloseTo(shift * Math.cos(azimuth), 6)
+          expect(point.z).toBeCloseTo(shift * Math.sin(azimuth), 6)
+        }
+      }
+    } finally {
+      Object.assign(initial, prev)
+    }
   })
 
   it('挿抜力のピークが走査刻みに依存しない', () => {
