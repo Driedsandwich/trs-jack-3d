@@ -8,6 +8,7 @@
 import { describe, expect, it } from 'vitest'
 import { getModel } from '../src/data'
 import { plugRadiusAt } from '../src/model/resolve'
+import { buildTerminals } from '../src/three/geometry/jackGeometry'
 
 const model = getModel('TRS|JACK-TRS')
 
@@ -124,6 +125,13 @@ describe('ジャック寸法 (Lumberg 1503 09)', () => {
     ]
     for (const [key, fromBody] of pairs) {
       expect(model.dims.num(key)).toBeCloseTo(fromBody + nose, 9)
+    }
+    const meshes = buildTerminals(model.jack)
+    expect(meshes).toHaveLength(pairs.length)
+    for (const { terminalId, position } of meshes) {
+      const pin = model.jack.terminals.find((terminal) => terminal.id === terminalId)!.pin
+      expect(position.x, terminalId).toBeCloseTo(model.dims.num(`jack.pin${pin}.axial`), 9)
+      expect(position.z, terminalId).toBeCloseTo(model.dims.num(`jack.pin${pin}.lateral`), 9)
     }
   })
 })

@@ -46,13 +46,21 @@ export function Plug({ onPointerDown }: { onPointerDown?: (e: unknown) => void }
   // プラグ先端が X = depthMm に来るように、プラグ座標 s を X = depthMm - s に写す。
   // 3D 上は「s が増える = -X 方向」。プラグ全体を depthMm に置き、内部は -s で並べる。
   const rot = (faults.rotationDeg * Math.PI) / 180
-  const lateral = faults.lateralOffsetMm
   const tilt = (faults.tiltDeg * Math.PI) / 180
+  // 接触計算と同じく前面 x=0 が傾きの基準。方位は +Y から +Z へ測る。
+  const azimuth = (model.contactCfg.misalignDirectionDeg * Math.PI) / 180
+  const dy = Math.cos(azimuth)
+  const dz = Math.sin(azimuth)
+  const lateral = faults.lateralOffsetMm + depthMm * Math.tan(tilt)
+  // 軸回転で傾きの向きが変わらないように、先にプラグ自身の X 軸で回す。
+  const orientation = new THREE.Quaternion()
+    .setFromAxisAngle(new THREE.Vector3(0, -dz, dy), tilt)
+    .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), rot))
 
   return (
     <group
-      position={[depthMm, lateral, 0]}
-      rotation={[rot, 0, -tilt]}
+      position={[depthMm, lateral * dy, lateral * dz]}
+      quaternion={orientation}
       onPointerDown={onPointerDown as never}
       name="plug-assembly"
     >

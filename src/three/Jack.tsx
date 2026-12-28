@@ -8,6 +8,7 @@ import {
   deflectionToRotation,
 } from './geometry/jackGeometry'
 import { materialPropsFor, GRADE_COLOR, STATE_COLOR } from './materials'
+import { splitVariantId } from '../data'
 import { useAppStore, useModel } from '../store/useAppStore'
 import { useEvaluation } from '../store/useEvaluation'
 import { LABEL_FONT } from './labelFont'
@@ -22,6 +23,7 @@ const SPRING_OPTS = {
 
 export function Jack() {
   const model = useModel()
+  const [, jackId] = splitVariantId(useAppStore((s) => s.variantId))
   const viewMode = useAppStore((s) => s.viewMode)
   const explode = useAppStore((s) => s.explodeAmount)
   const showGrades = useAppStore((s) => s.showGrades)
@@ -34,7 +36,10 @@ export function Jack() {
     () => model.jack.contacts.map((c) => buildContactSpring(c, SPRING_OPTS)),
     [model],
   )
-  const terminals = useMemo(() => buildTerminals(model.jack), [model])
+  const terminals = useMemo(
+    () => buildTerminals(model.jack, undefined, jackId === 'JACK-TRRS' ? model.dims : undefined),
+    [model, jackId],
+  )
 
   const shellMat = model.materialOf('jack-housing')
   const metalMat = model.materialOf('jack-bushing')

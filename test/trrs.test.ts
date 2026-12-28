@@ -13,6 +13,7 @@ import { DEFAULT_FAULTS } from '../src/model/contact'
 import { sweep } from '../src/model/sweep'
 import { classifyFromEvaluation } from '../src/model/topology'
 import type { TrsModel } from '../src/model/engine'
+import { buildContactSpring, buildTerminals, deflectionToRotation } from '../src/three/geometry/jackGeometry'
 
 const F = DEFAULT_FAULTS
 
@@ -111,6 +112,26 @@ describe('同極どうしの完全挿入は正しく結線される', () => {
     expect(ev.anyBridged).toBe(false)
     expect(ev.anyWrongSegment).toBe(false)
     expect(ev.acoustic.code).toBe('NORMAL')
+
+    // 端子と接触点が同じ深度でも、抜去時から完全挿入まで表示できる。
+    const contacts = m.jack.contacts
+    expect(contacts.filter((c) => c.rootAxialMm === c.axialCenterMm)).toHaveLength(3)
+    for (const c of contacts) {
+      const spring = buildContactSpring(c, {
+        thicknessMm: 0.25, widthMm: 1.6, rootRadiusMm: 2.75,
+        leadInRiseMm: 0.85, leadInLengthMm: 1.1,
+      })
+      expect(spring.rootX).toBeGreaterThan(c.axialCenterMm + c.padWidthMm / 2)
+      expect(spring.path.filter((p) => p.r === c.freeRadiusMm).map((p) => p.x)).toEqual([
+        c.axialCenterMm - c.padWidthMm / 2, c.axialCenterMm + c.padWidthMm / 2,
+      ])
+      const vertices = spring.geometry.getAttribute('position')
+      expect(vertices.count).toBeGreaterThan(0)
+      expect(vertices.array.every(Number.isFinite)).toBe(true)
+      expect(deflectionToRotation(0, spring.armLengthMm)).toBeCloseTo(0)
+      const full = ev.contacts.find((result) => result.contactId === c.id)!
+      expect(deflectionToRotation(full.deflectionMm, spring.armLengthMm)).toBeLessThan(0)
+    }
   })
 
   it('4極 OMTP プラグを CTIA 配線の 4極ジャックに挿すと、帰線とマイクが入れ替わる', () => {
@@ -371,6 +392,10 @@ describe('4極ジャックの土台 — Lumberg 1503 28', () => {
         k,
         grade: 'FACT',
       })
+    const meshes = buildTerminals(m.jack, undefined, m.dims)
+    expect(meshes.map((t) => t.terminalId)).toEqual(['P1', 'P2', 'P3', 'P4', 'P5', 'P6'])
+    expect(meshes.map((t) => t.position.x)).toEqual([4.74, 4.74, 7.5, 11.3, 12.5, 13.5])
+    expect(meshes.map((t) => t.position.z)).toEqual([-6.25, -3.75, -1.25, 1.25, 3.75, 6.25])
   })
 
   it('ブレーク接点が 2 個ある（UNKNOWNS §5-3 の解決）', () => {
