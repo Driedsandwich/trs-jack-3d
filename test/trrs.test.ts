@@ -6,6 +6,8 @@
  * CTIA と OMTP を混同していないことを機械的に確認する。
  */
 
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { plugRadiusAt } from '../src/model/resolve'
 import { allVariantIds, buildModelWithOverrides, getModel, listJackVariants, splitVariantId } from '../src/data'
@@ -13,6 +15,8 @@ import { DEFAULT_FAULTS } from '../src/model/contact'
 import { sweep } from '../src/model/sweep'
 import { classifyFromEvaluation } from '../src/model/topology'
 import type { TrsModel } from '../src/model/engine'
+import { useAppStore } from '../src/store/useAppStore'
+import { Timeline } from '../src/ui/Timeline'
 import { buildContactSpring, buildTerminals, deflectionToRotation } from '../src/three/geometry/jackGeometry'
 
 const F = DEFAULT_FAULTS
@@ -142,6 +146,35 @@ describe('同極どうしの完全挿入は正しく結線される', () => {
     expect(netsOf(m, ev, 'MIC')).toEqual(['SLEEVE'])
     // だが機能が食い違うので「正常」にはならない
     expect(ev.acoustic.code).not.toBe('NORMAL')
+
+    // 画面のイベントの印と一覧も、この組み合わせだけを配線違いとして出す。
+    const initial = useAppStore.getInitialState()
+    const prevVariant = initial.variantId
+    const ok = '全接点が正規接続'
+    const warn = '接点の位置は一致・配線の規格が違う'
+    const shown: Record<string, string[]> = {}
+    try {
+      for (const v of allVariantIds()) {
+        initial.variantId = v
+        const html = renderToStaticMarkup(createElement(Timeline))
+        shown[v] = [
+          ...[...html.matchAll(/background:(#\w+)" title="[\d.]+mm — ([^"]+)"/g)].map((x) => `印 ${x[1]} ${x[2]}`),
+          ...[...html.matchAll(/color:(#\w+);font-weight:600">([^<]+)<\/span><div class="xsmall muted">([^<]+)</g)]
+            .map((x) => `行 ${x[1]} ${x[2]} / ${x[3]}`),
+        ].filter((s) => s.includes(ok) || s.includes(warn))
+      }
+    } finally {
+      initial.variantId = prevVariant
+    }
+    const normal = [`印 #22c55e ${ok}`, `行 #22c55e ${ok} / Tip/Ring/Sleeve の全てが対応する導体に安定接触した`]
+    expect(shown).toEqual({
+      'TRS|JACK-TRS': normal,
+      'TRS|JACK-TRRS': [],
+      'TRRS-CTIA|JACK-TRS': [],
+      'TRRS-CTIA|JACK-TRRS': normal,
+      'TRRS-OMTP|JACK-TRS': [],
+      'TRRS-OMTP|JACK-TRRS': [`印 #f59e0b ${warn}`, `行 #f59e0b ${warn} / マイクと帰線 (GND) の並びが逆です。`],
+    })
   })
 })
 

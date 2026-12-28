@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useAppStore, useModel } from '../store/useAppStore'
 import { useSweep } from '../store/useEvaluation'
+import { classifyFromEvaluation } from '../model/topology'
 import type { InsertionEvent } from '../model/types'
 
 const SEV_COLOR: Record<InsertionEvent['severity'], string> = {
@@ -19,6 +20,7 @@ export function Timeline() {
   const model = useModel()
   const depthMm = useAppStore((s) => s.depthMm)
   const setDepth = useAppStore((s) => s.setDepth)
+  const faults = useAppStore((s) => s.faults)
   const { events } = useSweep(0.05)
   const [showAll, setShowAll] = useState(false)
   const barRef = useRef<HTMLDivElement>(null)
@@ -27,8 +29,20 @@ export function Timeline() {
   const max = model.fullDepthMm
   const toPct = (mm: number) => ((mm - min) / (max - min)) * 100
 
-  const major = useMemo(() => pickMajor(events), [events])
-  const shown = showAll ? events : major
+  const displayEvents = useMemo(() => events.map((event): InsertionEvent => {
+    if (event.kind !== 'ALL_SIGNALS_CORRECT') return event
+    const evaluation = model.evaluate(event.depthMm, faults)
+    const topology = classifyFromEvaluation(model.jack.terminals, model.plug.netFunctions, evaluation)
+    if (topology.topologyClass !== 'wrong-conductor') return event
+    return {
+      ...event,
+      label: '接点の位置は一致・配線の規格が違う',
+      detail: 'マイクと帰線 (GND) の並びが逆です。',
+      severity: 'warn',
+    }
+  }), [events, model, faults])
+  const major = useMemo(() => pickMajor(displayEvents), [displayEvents])
+  const shown = showAll ? displayEvents : major
 
   const onBarClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = barRef.current?.getBoundingClientRect()
