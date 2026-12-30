@@ -16,6 +16,11 @@ export function CircuitPanel() {
   const ev = useEvaluation()
 
   const nets = NET_ORDER.filter((n) => model.plug.segments.some((s) => s.net === n))
+  const wiring = nets.map((n) => {
+    const role = model.plug.netFunctions[n]
+    const label = n === 'RING2' ? 'Ring2' : NET_LABEL[n].slice(5)
+    return `${label}=${role === 'GND' ? '帰線' : role === 'MIC' ? 'マイク' : role}`
+  }).join(' / ')
   const terminals = model.jack.terminals
 
   const W = 400
@@ -27,6 +32,7 @@ export function CircuitPanel() {
 
   const netY = (i: number) => 20 + i * rowH + rowH / 2
   const termY = (i: number) => 20 + i * rowH + rowH / 2
+  const switches = model.jack.contacts.flatMap((c) => c.breakContact ? [c.breakContact.id] : [])
 
   // 接点ごとの結線 (ばね → 端子 は内部配線なので端子とばねを同一視して描く)
   const links: { netIdx: number; termIdx: number; color: string; dashed: boolean; label: string }[] = []
@@ -60,7 +66,7 @@ export function CircuitPanel() {
 
   return (
     <div className="card">
-      <h2>電気回路 (TRS 標準: Tip=Left / Ring=Right / Sleeve=帰線)</h2>
+      <h2>電気回路 ({model.plug.variant}　{wiring})</h2>
 
       <svg width="100%" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="接続グラフ" style={{ display: 'block' }}>
         {/* 端子間 (ブレーク接点) の結線 */}
@@ -70,7 +76,7 @@ export function CircuitPanel() {
             const y1 = termY(l.termIdx)
             const y2 = termY(-1 - l.netIdx)
             // 端子ボックスの手前に、内部スイッチを表す縦のブラケットを描く
-            const x = rightX - 14
+            const x = rightX - 14 - switches.indexOf(l.label) * 10
             return (
               <g key={`b${i}`}>
                 <path

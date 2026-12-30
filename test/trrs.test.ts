@@ -166,7 +166,7 @@ describe('同極どうしの完全挿入は正しく結線される', () => {
     } finally {
       initial.variantId = prevVariant
     }
-    const normal = [`印 #22c55e ${ok}`, `行 #22c55e ${ok} / Tip/Ring/Sleeve の全てが対応する導体に安定接触した`]
+    const normal = [`印 #22c55e ${ok}`, `行 #22c55e ${ok} / すべての接点が対応する導体に安定接触した`]
     expect(shown).toEqual({
       'TRS|JACK-TRS': normal,
       'TRS|JACK-TRRS': [],

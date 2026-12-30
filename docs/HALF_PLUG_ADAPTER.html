@@ -121,6 +121,8 @@
 <h3>2-0. <code>all-expected-functions-match</code> は「肩が当たった」という意味ではありません</h3>
 <p>TRS×TRRS profile では <code>all-expected-functions-match</code> が <strong>13.52 mm から</strong>始まりますが、 機械的な完全挿入は <strong>14 mm</strong> です。</p>
 <p>このクラスが意味するのは <code>reasonCode</code> のとおり <strong><code>ALL_EXPECTED_FUNCTIONS_MATCH</code></strong>（機器が期待する全機能が正しい導体に届いた）だけで、 <strong>プラグの肩がジャックへ当たったことではありません。</strong></p>
+<p>プラグとジャックの両方にマイクがある構成では、マイク端子が正しい導体に届くことも全機能一致の条件です。 CTIA 配線のジャックで OMTP プラグの接点位置が揃うと、イベントは <code>WIRING_MISMATCH</code> になります。</p>
+<p><code>circuitEdges</code> はその深度で導通している経路を表します。開いたスイッチの状態は <code>breakStates</code> で読めます。</p>
 <p>UI で「物理的に完全に挿さっている」と表示しないでください。 機械的な完了を見たい場合は <code>nominalEndMm === fullInsertionDepthMm</code> で判定します。</p>
 <div class="note"><p><strong>v2 で改名しました。</strong>旧名 <code>fully-seated</code> は「プラグ肩が当たった」と読めたためです。</p><p>差は <code>mechanicalInsertion.gapMm</code>（TRS×TRRS で 0.48 mm）として profile にも入っています。</p></div>
 <h3>2-1. <code>ground-open-differential</code> を自動で L−R 係数にしないでください</h3>

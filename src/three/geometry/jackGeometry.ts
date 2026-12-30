@@ -43,13 +43,15 @@ export function buildJackHousing(jack: ResolvedJack): JackHousingGeometries {
 
   // 矩形断面 + 円穴 を X 方向に押し出す
   const shape = new THREE.Shape()
-  const halfW = W / 2
+  // 回転後に +X が −Z を向く。挿入穴の中心を原点のまま保つ。
+  const left = jack.housing.axisOffsetFromEdgeMm
+  const right = W - left
   const yBottom = -axisH
   const yTop = H - axisH
-  shape.moveTo(-halfW, yBottom)
-  shape.lineTo(halfW, yBottom)
-  shape.lineTo(halfW, yTop)
-  shape.lineTo(-halfW, yTop)
+  shape.moveTo(-right, yBottom)
+  shape.lineTo(left, yBottom)
+  shape.lineTo(left, yTop)
+  shape.lineTo(-right, yTop)
   shape.closePath()
   const hole = new THREE.Path()
   hole.absarc(0, 0, boreR, 0, Math.PI * 2, false)
@@ -70,6 +72,7 @@ export function buildJackHousing(jack: ResolvedJack): JackHousingGeometries {
 
   const rearDepth = Math.max(0.5, D - boreDepth)
   const rearShell = new THREE.BoxGeometry(rearDepth, H, W)
+  rearShell.translate(0, H / 2 - axisH, W / 2 - left)
   const rearShellX = boreDepth + rearDepth / 2
 
   // ローレットナット (CuZn ニッケルめっき)。Sleeve 側の金属部でもある。
@@ -158,22 +161,6 @@ function leafShape(path: LeafPathPoint[], thickness: number): THREE.Shape {
   return s
 }
 
-/** ポリラインの X における R を線形補間 */
-function radiusOnPath(path: LeafPathPoint[], x: number): number {
-  const sorted = [...path].sort((a, b) => a.x - b.x)
-  if (x <= sorted[0].x) return sorted[0].r
-  if (x >= sorted[sorted.length - 1].x) return sorted[sorted.length - 1].r
-  for (let i = 1; i < sorted.length; i++) {
-    if (x <= sorted[i].x) {
-      const a = sorted[i - 1]
-      const b = sorted[i]
-      const t = (x - a.x) / (b.x - a.x)
-      return a.r + t * (b.r - a.r)
-    }
-  }
-  return sorted[sorted.length - 1].r
-}
-
 export function buildContactSpring(
   contact: ResolvedJackContact,
   opts: SpringBuildOptions,
@@ -186,7 +173,8 @@ export function buildContactSpring(
   // 描画専用の近似として、パッドの奥にリードインと同じ長さの腕を描き、
   // 固定リードを端子から支点まで延ばす。接触位置と端子位置は動かさない。
   const root = contact.rootAxialMm
-  const xr = root === xc ? xc + halfPad + opts.leadInLengthMm : root
+  const edge = xc + halfPad
+  const xr = Math.max(root, edge + opts.leadInLengthMm)
   if (xr <= xc) {
     throw new Error(
       `接点 ${contact.id}: 根元 (${xr}) は接触点 (${xc}) より奥になければならない`,
@@ -195,11 +183,15 @@ export function buildContactSpring(
 
   // 内面のポリライン。奥 (根元) → 手前 (リードイン) の順。
   // 前方に向かって半径を絞り、接触パッドで平坦、さらに前方でプラグを迎えるため外へ開く。
-  const bendLen = Math.min(1.2, (xr - xc - halfPad) * 0.5)
+  // ブレーク接点を平らな部分で受ける。斜面の中央に箱を置くと
+  // 無挿入でも片端が板に食い込み、もう片端はボアへ突き出てしまう。
+  const xb = (edge + xr) / 2
+  const padSize = Math.min(0.6, (xr - edge) / 3)
+  const seat = opts.rootRadiusMm - 0.4
   const path: LeafPathPoint[] = [
     { x: xr, r: opts.rootRadiusMm },
-    { x: xr - Math.max(0.4, (xr - xc) * 0.25), r: opts.rootRadiusMm },
-    { x: xc + halfPad + bendLen, r: rFree + (opts.rootRadiusMm - rFree) * 0.15 },
+    { x: xb + padSize / 2, r: seat },
+    { x: xb - padSize / 2, r: seat },
     { x: xc + halfPad, r: rFree },
     { x: xc - halfPad, r: rFree },
     { x: xc - halfPad - opts.leadInLengthMm, r: rFree + opts.leadInRiseMm },
@@ -215,18 +207,27 @@ export function buildContactSpring(
   geometry.translate(-xr, -opts.rootRadiusMm, -opts.widthMm / 2)
   geometry.computeVertexNormals()
 
-  // ブレーク接点の固定パッド: 根元と接触パッドの中間で、板ばねの内面に接する。
+  // 1 mm あたりの変位を頂点に持たせる。根元は固定し、パッドとリードインは
+  // 軸位置を保って平行に動かす。ブレーク側は開放時だけ浮き上がる。
+  const pos = geometry.getAttribute('position')
+  const lift = new THREE.BufferAttribute(new Float32Array(pos.count * 3), 3)
+  const bend = new THREE.BufferAttribute(new Float32Array(pos.count * 3), 3)
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i) + xr
+    if (x <= edge + 1e-5) lift.setY(i, 1)
+    else if (x < xr - 1e-5) bend.setY(i, (xr - x) / (xr - xc))
+  }
+  geometry.morphTargetsRelative = true
+  geometry.morphAttributes.position = [lift, bend]
+
   let breakPad: SpringGeometry['breakPad'] = null
   if (contact.breakContact) {
-    const xb = xc + (xr - xc) * 0.55
-    const rInner = radiusOnPath(path, xb)
-    const padSize = 0.6
     breakPad = {
       id: contact.breakContact.id,
       geometry: new THREE.BoxGeometry(padSize, 0.35, opts.widthMm * 0.7),
       x: xb,
       // 板ばね内面のすぐ内側に頭が来るように配置 (無挿入時に接触)
-      r: rInner - 0.35 / 2,
+      r: seat - 0.35 / 2,
       leverMm: xr - xb,
     }
   }
@@ -286,10 +287,10 @@ export function buildTerminals(
 ): TerminalGeometry[] {
   const n = jack.terminals.length
   const axisH = jack.housing.axisHeightFromPcbMm
+  const boreR = jack.entryBoreDiameterMm / 2
   const startZ = -((n - 1) * pitchMm) / 2
   // 端子も他の部品と同じく、ジャック前面基準面が X = 0。
   return jack.terminals.map((t, i) => {
-    const g = new THREE.BoxGeometry(0.6, axisH + 1.5, 0.4)
     let axial = t.axialMm
     let lateral = t.lateralMm
     if (trrsDimensions) {
@@ -300,10 +301,16 @@ export function buildTerminals(
     }
     const x = axial ?? jack.housing.depthMm * 0.35 + (i % 2) * 1.6
     const z = lateral ?? startZ + i * pitchMm
+    const width = 0.4
+    const nearZ = Math.max(0, Math.abs(z) - width / 2)
+    // プラグの通路に入る脚だけ、ボアの円弧より下で止める。
+    const top = -Math.sqrt(Math.max(0, boreR ** 2 - nearZ ** 2))
+    const bottom = Math.min(-axisH - 1.5, top)
+    const g = new THREE.BoxGeometry(0.6, top - bottom, width)
     return {
       terminalId: t.id,
       geometry: g,
-      position: new THREE.Vector3(x, -axisH / 2 - 0.75, z),
+      position: new THREE.Vector3(x, (top + bottom) / 2, z),
     }
   })
 }

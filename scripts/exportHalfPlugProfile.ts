@@ -187,7 +187,10 @@ function buildIntervals(m: TrsModel) {
         physicallyTouching: c.physicallyTouching,
         evidenceGrade: (c.grade ?? 'ASSUMPTION') as Grade,
       })),
-      circuitEdges: ev.circuit.edges.map((e) => [e.from, e.to]).sort((x, y) => (x.join() < y.join() ? -1 : 1)),
+      // v3 の辺は端点だけ。開いたスイッチは状態を落とす前に除く。
+      circuitEdges: ev.circuit.edges
+        .filter((e) => e.kind !== 'break-switch' || e.state === 'BREAK_CLOSED')
+        .map((e) => [e.from, e.to]).sort((x, y) => (x.join() < y.join() ? -1 : 1)),
       circuitNets: ev.circuit.nets.map((n) => [...n.nodes].sort()),
       terminalToPlugNet: ev.circuit.terminalToPlugNet,
       breakStates: Object.fromEntries(
@@ -652,7 +655,11 @@ const profile = {
   variantId: VARIANT,
   plug: PARTS[String(VARIANT).split('|')[0]] ?? UNKNOWN_PART,
   jack: PARTS[String(VARIANT).split('|')[1]] ?? UNKNOWN_PART,
-  plugBasis: {
+  plugBasis: m.plug.poleCount === 4 ? {
+    source: 'Same Sky SP-3544 / Cliff FC68124 (接合部)、AOSP (CTIA / OMTP 配線)',
+    evidenceGrade: 'ASSUMPTION' as const,
+    note: '複数の 4 極図面から組み立てた代表形状。先端のテーパとハンドルは 3 極モデルを流用。',
+  } : {
     source: 'メーカー公開データシートの図面 (07/2025 改訂) と、その図面実測',
     evidenceGrade: 'DERIVED' as const,
     note: '外形は図面どおり。導体境界は記載寸法からの演算。絶縁帯の縮径のみ図面実測 (φ3.20〜3.22)。',

@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-08-06",
+ "generatedAt": "2026-12-29",
  "disclaimer": "推定値であり実測値ではない。有限要素解析は行っていない。摩擦係数とばね定数は、メーカー公称の挿抜力レンジと接点押付力の参考値に整合するよう置いた仮定値である。",
  "method": "エネルギー法。接点 1 本あたり F = N·(μ + dδ/dd)。dδ/dd はプラグ外形プロファイルの傾きを中心差分で求めた値。これに入口ブッシングの摩擦と完全挿入位置の保持 (デテント) を加える。抜去時は運動方向が逆になるため摩擦の符号が変わり、ヒステリシスが生じる。",
  "manufacturerSpec": {
@@ -11394,7 +11394,7 @@
   {
    "depthMm": 8.48,
    "insertionN": 1.8303,
-   "withdrawalN": 1.7269,
+   "withdrawalN": 1.727,
    "entryFrictionN": 1.1066,
    "detentN": 0,
    "perContact": [
@@ -16001,8 +16001,8 @@
   },
   {
    "depthMm": 12.32,
-   "insertionN": 4.1518,
-   "withdrawalN": 2.12,
+   "insertionN": 3.7202,
+   "withdrawalN": 2.3897,
    "entryFrictionN": 1.6078,
    "detentN": 0.0403,
    "perContact": [
@@ -16014,7 +16014,7 @@
     {
      "contactId": "JC_RING",
      "normalForceN": 0.62,
-     "profileSlope": 0.48
+     "profileSlope": 0
     },
     {
      "contactId": "JC_TIP",

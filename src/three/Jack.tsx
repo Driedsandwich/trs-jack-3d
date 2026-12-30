@@ -5,10 +5,8 @@ import {
   buildContactSpring,
   buildJackHousing,
   buildTerminals,
-  deflectionToRotation,
 } from './geometry/jackGeometry'
 import { materialPropsFor, GRADE_COLOR, STATE_COLOR } from './materials'
-import { splitVariantId } from '../data'
 import { useAppStore, useModel } from '../store/useAppStore'
 import { useEvaluation } from '../store/useEvaluation'
 import { LABEL_FONT } from './labelFont'
@@ -23,7 +21,7 @@ const SPRING_OPTS = {
 
 export function Jack() {
   const model = useModel()
-  const [, jackId] = splitVariantId(useAppStore((s) => s.variantId))
+  const wear = useAppStore((s) => s.faults.wear)
   const viewMode = useAppStore((s) => s.viewMode)
   const explode = useAppStore((s) => s.explodeAmount)
   const showGrades = useAppStore((s) => s.showGrades)
@@ -36,10 +34,7 @@ export function Jack() {
     () => model.jack.contacts.map((c) => buildContactSpring(c, SPRING_OPTS)),
     [model],
   )
-  const terminals = useMemo(
-    () => buildTerminals(model.jack, undefined, jackId === 'JACK-TRRS' ? model.dims : undefined),
-    [model, jackId],
-  )
+  const terminals = useMemo(() => buildTerminals(model.jack), [model])
 
   const shellMat = model.materialOf('jack-housing')
   const metalMat = model.materialOf('jack-bushing')
@@ -108,7 +103,7 @@ export function Jack() {
       {springs.map((sp) => {
         const res = ev.contacts.find((c) => c.contactId === sp.contactId)
         const defl = res?.deflectionMm ?? 0
-        const rot = deflectionToRotation(defl, sp.armLengthMm)
+        const lift = model.contactCfg.wearRadiusGainMm * wear + defl
         const hl =
           glow && res && res.state !== 'OPEN'
             ? { color: STATE_COLOR[res.state], intensity: res.state === 'CLOSED' ? 0.5 : 0.95 }
@@ -129,13 +124,12 @@ export function Jack() {
             rotation={[(sp.angularPositionDeg * Math.PI) / 180, 0, 0]}
             name={`spring-group-${sp.contactId}`}
           >
-            {/* 可動部: 根元まわりに回転してたわみを表現 */}
+            {/* 可動部: パッドのたわみとブレーク接点の開閉を同時に反映 */}
             <group
               position={[sp.rootX, sp.rootR + explode * 5, 0]}
-              rotation={[0, 0, rot]}
               name={`spring-${sp.contactId}`}
             >
-              <mesh geometry={sp.geometry}>
+              <mesh geometry={sp.geometry} morphTargetInfluences={[lift, sp.breakPad && !breakOpen ? 0 : defl]}>
                 <meshStandardMaterial {...springProps} side={THREE.DoubleSide} />
               </mesh>
             </group>
@@ -170,7 +164,7 @@ export function Jack() {
             {showLabels && (
               <Text
         font={LABEL_FONT}
-                position={[sp.rootX + 0.8, sp.rootR + 1.1, 0]}
+                position={[sp.rootX + 0.8, sp.rootR + 1.1 + explode * 5, 0]}
                 fontSize={0.55}
                 color="#93a3b8"
                 anchorX="left"

@@ -95,18 +95,11 @@ export function buildPlugHandle(plug: ResolvedPlug): PlugHandleGeometries {
     return g
   }
 
-  // 肩 (指部から太くなる部分) — 円錐台。前端 (指部側) が停止面に当たる。
-  const shoulder = new THREE.CylinderGeometry(
-    plug.bodyRadiusMm,
-    h.shoulderDiameterMm / 2,
-    h.shoulderLengthMm,
-    RADIAL_SEGMENTS,
-  )
-  shoulder.rotateZ(-Math.PI / 2)
-
-  // 絶縁支持体: 肩カラーの後半を絶縁体として描き分ける (長さは肩に含まれるので加算しない)
+  // φ10 の前面が停止面。肩カラーを金属部と支持体で分け、同じ空間を二重に埋めない。
   const supportLen = h.shoulderLengthMm * 0.45
-  const insulatorSupport = cyl(h.shoulderDiameterMm * 0.99, supportLen)
+  const metalLen = h.shoulderLengthMm - supportLen
+  const shoulder = cyl(h.shoulderDiameterMm, metalLen)
+  const insulatorSupport = cyl(h.shoulderDiameterMm, supportLen)
 
   const body = cyl(h.bodyDiameterMm, h.bodyLengthMm)
   // 歪み止めブーツ。図面の断面 A-A は Ø7 の一定径で、円錐ではない。
@@ -115,7 +108,7 @@ export function buildPlugHandle(plug: ResolvedPlug): PlugHandleGeometries {
   const cable = cyl(h.cableDiameterMm, h.cableLengthMm)
 
   let x = L
-  const shoulderX = x + h.shoulderLengthMm / 2
+  const shoulderX = x + metalLen / 2
   const supportX = x + h.shoulderLengthMm - supportLen / 2
   x += h.shoulderLengthMm
   const bodyX = x + h.bodyLengthMm / 2

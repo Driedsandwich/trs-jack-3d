@@ -28,7 +28,6 @@ import {
   Dimensions,
   intersectIntervals,
   intervalsWidth,
-  plugRadiusAt,
   radiusAtLeastIntervals,
   weakerGrade,
   weakestGrade,
@@ -191,8 +190,17 @@ export function evaluateContact(
   const maxRadiusIn = (ivs: Interval[]): number => {
     let m = 0
     for (const iv of ivs) {
-      const candidates = [iv.lo, iv.hi, ...plug.profile.map((p) => p.s).filter((s) => s > iv.lo && s < iv.hi)]
-      for (const s of candidates) m = Math.max(m, plugRadiusAt(plug.profile, s))
+      // 垂直段では同じ s に二つの半径がある。幅を持って重なる斜面だけを
+      // クリップし、その面の内側から見た端点の半径で評価する。
+      for (let i = 1; i < plug.profile.length; i++) {
+        const a = plug.profile[i - 1]
+        const b = plug.profile[i]
+        const lo = Math.max(a.s, iv.lo)
+        const hi = Math.min(b.s, iv.hi)
+        if (hi - lo <= 1e-12) continue
+        const s = a.r < b.r ? hi : lo
+        m = Math.max(m, a.r + (b.r - a.r) * ((s - a.s) / (b.s - a.s)))
+      }
     }
     return m
   }
