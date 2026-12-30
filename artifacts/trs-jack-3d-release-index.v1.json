@@ -1,35 +1,35 @@
 {
  "schemaVersion": 1,
  "generatedBy": "npm run release:evidence",
- "generatedAt": "2026-11-07",
+ "generatedAt": "2026-12-30",
  "releaseTag": null,
  "releaseCommit": null,
- "evidenceBuiltAtCommit": "2980f924c235f9ed342f8ade80dcc1c23a49fd71",
- "artifactGenerationCommit": "ccdb0109a7663fa474e77f9812a45d5748e0765c",
+ "evidenceBuiltAtCommit": "6188225f8e02712d770a9dd1bdf559f4a8f42537",
+ "artifactGenerationCommit": "4ed873ae39f8a8b725fdacd6a0e60286ad0101dc",
  "artifactGenerationCommits": [
   {
-   "commit": "2980f924c235f9ed342f8ade80dcc1c23a49fd71",
+   "commit": "4ed873ae39f8a8b725fdacd6a0e60286ad0101dc",
+   "assets": [
+    "half_plug_topology_profile.v3.trs_jack_trrs.json",
+    "half_plug_topology_profile.v3.trs_jack_trs.json"
+   ]
+  },
+  {
+   "commit": "6188225f8e02712d770a9dd1bdf559f4a8f42537",
    "assets": [
     "source-input-manifest.json",
     "source-snapshot.v1.json",
     "source-verification-result.json",
-    "test_counts.json",
     "validation-results.json"
    ]
   },
   {
-   "commit": "47903ce046ebd658e17b8d7d6e318b3b0767dba2",
+   "commit": "ed8fb9ad86b1f3489f3671c047f920908097cd34",
    "assets": [
     "sensitivity.trs_jack_trrs.json",
     "sensitivity.trs_jack_trs.json",
+    "test_counts.json",
     "topology-robustness.trs_jack_trrs.json"
-   ]
-  },
-  {
-   "commit": "ccdb0109a7663fa474e77f9812a45d5748e0765c",
-   "assets": [
-    "half_plug_topology_profile.v3.trs_jack_trrs.json",
-    "half_plug_topology_profile.v3.trs_jack_trs.json"
    ]
   }
  ],
@@ -38,28 +38,28 @@
  "profiles": {
   "TRS|JACK-TRS": {
    "filename": "half_plug_topology_profile.v3.trs_jack_trs.json",
-   "profileId": "trs-jack-3d:TRS|JACK-TRS:a78b4cf0fa3d",
-   "inputDigest": "a78b4cf0fa3db79dc158c31feb7c68ace35d34406f6eac9da960fac0fa511b6a",
-   "sha256": "329d4c541cd93f5a586bcb575b2f10c0924a125935d64965b3b57f0a80db5ee5",
-   "generatedFromCommit": "ccdb0109a7663fa474e77f9812a45d5748e0765c",
+   "profileId": "trs-jack-3d:TRS|JACK-TRS:4d7100507a48",
+   "inputDigest": "4d7100507a48e33cb80dd2dcdb8c2d05595bcdbf6d46c3b503efb842c742a706",
+   "sha256": "5a0a696510d218ea32413dfe11f57f762e0fc982c7a4ab8ee9255aa933745c55",
+   "generatedFromCommit": "4ed873ae39f8a8b725fdacd6a0e60286ad0101dc",
    "sensitivityAsset": {
     "filename": "sensitivity.trs_jack_trs.json",
-    "sha256": "e5bc73060a9d7a15bfd6a75a006a3df2618e431d585b43e78fcf21b55064bd62",
-    "inputDigest": "79fae760e6a3706f2e9d8d6e2a51293c436641fe3fe3dbdf17957b1abbd00815",
-    "generatedFromCommit": "47903ce046ebd658e17b8d7d6e318b3b0767dba2"
+    "sha256": "0f3747668492ea5b99216b70f5013a5cbbb71c33d2b166b78852c9c8c6e670ce",
+    "inputDigest": "8f02ba4254a0c9499d5962396022a53cd99ed1dc8f2e5bd8de6e10e5bbc5317c",
+    "generatedFromCommit": "ed8fb9ad86b1f3489f3671c047f920908097cd34"
    }
   },
   "TRS|JACK-TRRS": {
    "filename": "half_plug_topology_profile.v3.trs_jack_trrs.json",
-   "profileId": "trs-jack-3d:TRS|JACK-TRRS:883be452938b",
-   "inputDigest": "883be452938be142993ce87769a740ba3f7dcdd762834ab476e2d81cc7d87b10",
-   "sha256": "e32d9fa4e7cda51e8be4ef1b952340216061467ecc28ab2b5f65bfc23669a149",
-   "generatedFromCommit": "ccdb0109a7663fa474e77f9812a45d5748e0765c",
+   "profileId": "trs-jack-3d:TRS|JACK-TRRS:a417df79009b",
+   "inputDigest": "a417df79009b322847e8e7238f0af4b29467f413d9b9fc5043c9db6fec1d8a73",
+   "sha256": "2935c943e79ef7e7a7a84014f32b0f8f0ec5c8761b17997b34aa4dfd32e80abe",
+   "generatedFromCommit": "4ed873ae39f8a8b725fdacd6a0e60286ad0101dc",
    "sensitivityAsset": {
     "filename": "sensitivity.trs_jack_trrs.json",
-    "sha256": "686fa520590852dc3aecfe37ca988493702c935775bf3e0917cbfd48499cef16",
-    "inputDigest": "0cf55a451c567f452ada76a30db09386801fd6f81e0bad9941dd2665dbda1f43",
-    "generatedFromCommit": "47903ce046ebd658e17b8d7d6e318b3b0767dba2"
+    "sha256": "18876ba8e0729711e986a16da839019b5c20a4e5ba784315aa9ded1f957a3f20",
+    "inputDigest": "815afb38f07e33ab9a4f3296935e4cfdd6f70946eef1295ac055ec25f31f8935",
+    "generatedFromCommit": "ed8fb9ad86b1f3489f3671c047f920908097cd34"
    }
   }
  },
@@ -81,19 +81,19 @@
   },
   {
    "filename": "half_plug_topology_profile.v3.trs_jack_trrs.json",
-   "sha256": "e32d9fa4e7cda51e8be4ef1b952340216061467ecc28ab2b5f65bfc23669a149",
+   "sha256": "2935c943e79ef7e7a7a84014f32b0f8f0ec5c8761b17997b34aa4dfd32e80abe",
    "role": "profile",
-   "generatedFromCommit": "ccdb0109a7663fa474e77f9812a45d5748e0765c",
-   "inputDigest": "883be452938be142993ce87769a740ba3f7dcdd762834ab476e2d81cc7d87b10",
-   "profileId": "trs-jack-3d:TRS|JACK-TRRS:883be452938b"
+   "generatedFromCommit": "4ed873ae39f8a8b725fdacd6a0e60286ad0101dc",
+   "inputDigest": "a417df79009b322847e8e7238f0af4b29467f413d9b9fc5043c9db6fec1d8a73",
+   "profileId": "trs-jack-3d:TRS|JACK-TRRS:a417df79009b"
   },
   {
    "filename": "half_plug_topology_profile.v3.trs_jack_trs.json",
-   "sha256": "329d4c541cd93f5a586bcb575b2f10c0924a125935d64965b3b57f0a80db5ee5",
+   "sha256": "5a0a696510d218ea32413dfe11f57f762e0fc982c7a4ab8ee9255aa933745c55",
    "role": "profile",
-   "generatedFromCommit": "ccdb0109a7663fa474e77f9812a45d5748e0765c",
-   "inputDigest": "a78b4cf0fa3db79dc158c31feb7c68ace35d34406f6eac9da960fac0fa511b6a",
-   "profileId": "trs-jack-3d:TRS|JACK-TRS:a78b4cf0fa3d"
+   "generatedFromCommit": "4ed873ae39f8a8b725fdacd6a0e60286ad0101dc",
+   "inputDigest": "4d7100507a48e33cb80dd2dcdb8c2d05595bcdbf6d46c3b503efb842c742a706",
+   "profileId": "trs-jack-3d:TRS|JACK-TRS:4d7100507a48"
   },
   {
    "filename": "half-plug-topology-profile.v3.schema.json",
@@ -112,23 +112,23 @@
   },
   {
    "filename": "sensitivity.trs_jack_trrs.json",
-   "sha256": "686fa520590852dc3aecfe37ca988493702c935775bf3e0917cbfd48499cef16",
+   "sha256": "18876ba8e0729711e986a16da839019b5c20a4e5ba784315aa9ded1f957a3f20",
    "role": "sensitivity",
-   "generatedFromCommit": "47903ce046ebd658e17b8d7d6e318b3b0767dba2",
-   "inputDigest": "0cf55a451c567f452ada76a30db09386801fd6f81e0bad9941dd2665dbda1f43"
+   "generatedFromCommit": "ed8fb9ad86b1f3489f3671c047f920908097cd34",
+   "inputDigest": "815afb38f07e33ab9a4f3296935e4cfdd6f70946eef1295ac055ec25f31f8935"
   },
   {
    "filename": "sensitivity.trs_jack_trs.json",
-   "sha256": "e5bc73060a9d7a15bfd6a75a006a3df2618e431d585b43e78fcf21b55064bd62",
+   "sha256": "0f3747668492ea5b99216b70f5013a5cbbb71c33d2b166b78852c9c8c6e670ce",
    "role": "sensitivity",
-   "generatedFromCommit": "47903ce046ebd658e17b8d7d6e318b3b0767dba2",
-   "inputDigest": "79fae760e6a3706f2e9d8d6e2a51293c436641fe3fe3dbdf17957b1abbd00815"
+   "generatedFromCommit": "ed8fb9ad86b1f3489f3671c047f920908097cd34",
+   "inputDigest": "8f02ba4254a0c9499d5962396022a53cd99ed1dc8f2e5bd8de6e10e5bbc5317c"
   },
   {
    "filename": "source-input-manifest.json",
-   "sha256": "adbb6067808823251d3fb21a2720cf97f90334603eaca43b104521a19ceef639",
+   "sha256": "50a32cbf71f9839088a69e4ca8fc98f2410f3d42ef8fe0ee883443cc282f967e",
    "role": "evidence",
-   "generatedFromCommit": "2980f924c235f9ed342f8ade80dcc1c23a49fd71"
+   "generatedFromCommit": "6188225f8e02712d770a9dd1bdf559f4a8f42537"
   },
   {
    "filename": "source-input-manifest.v2.schema.json",
@@ -147,9 +147,9 @@
   },
   {
    "filename": "source-snapshot.v1.json",
-   "sha256": "45280f1fd8a24c5722fcd761fcb5f2fe6b71b71e71c8d9f1ad4b851c1f9540f9",
+   "sha256": "bf315aac901f3be8681b89eb9108d4363fd77cceb6cddf7f6866f331dd500468",
    "role": "evidence",
-   "generatedFromCommit": "2980f924c235f9ed342f8ade80dcc1c23a49fd71"
+   "generatedFromCommit": "6188225f8e02712d770a9dd1bdf559f4a8f42537"
   },
   {
    "filename": "source-snapshot.v1.schema.json",
@@ -158,9 +158,9 @@
   },
   {
    "filename": "source-verification-result.json",
-   "sha256": "6ea1f2a67f9136ddebc10ee67e06141c9b90c84fda6223d052030a0b23b0ab00",
+   "sha256": "bb6b2c9b2bda3762e061cf6569c9f21959805492c83516af92a83f9cae0699b3",
    "role": "evidence",
-   "generatedFromCommit": "2980f924c235f9ed342f8ade80dcc1c23a49fd71"
+   "generatedFromCommit": "6188225f8e02712d770a9dd1bdf559f4a8f42537"
   },
   {
    "filename": "source-verification-result.v1.schema.json",
@@ -174,9 +174,9 @@
   },
   {
    "filename": "test_counts.json",
-   "sha256": "e65a527d38cc83c0e3e720a6bb79d51efc6a33a8e1df47ff844983b974ccec8b",
+   "sha256": "ceaa8952a040ee09dd2569cc2f8569c99fdb8135769b1d03ec0e159552849857",
    "role": "evidence",
-   "generatedFromCommit": "2980f924c235f9ed342f8ade80dcc1c23a49fd71"
+   "generatedFromCommit": "ed8fb9ad86b1f3489f3671c047f920908097cd34"
   },
   {
    "filename": "test-counts.v2.schema.json",
@@ -185,10 +185,10 @@
   },
   {
    "filename": "topology-robustness.trs_jack_trrs.json",
-   "sha256": "909e2e3a5b205ff81e15996741541cc4ab2589a3b0111482669d6b3fb5e10a99",
+   "sha256": "92840fad12ab31a27c56933d6b10253e5bee3c62f4994de9b35706fef220bea1",
    "role": "robustness",
-   "generatedFromCommit": "47903ce046ebd658e17b8d7d6e318b3b0767dba2",
-   "inputDigest": "0f541a5461d7339d36397756d07948d87c7f5eb62990f69e31c59bcfd93f3613"
+   "generatedFromCommit": "ed8fb9ad86b1f3489f3671c047f920908097cd34",
+   "inputDigest": "7cb5329d76783c0793b4293da84af0842fbba9a80daf6ac75a2758929dd97930"
   },
   {
    "filename": "topology-robustness.v3.schema.json",
@@ -207,9 +207,9 @@
   },
   {
    "filename": "validation-results.json",
-   "sha256": "3c85bb60a7ec9adec0a752b87661d2abb1032341afbbe3041036a8027fc50d79",
+   "sha256": "88c8540830cd5658f532dcc52c3e4b9c5f92d2d2584cdeb819503f997711ddca",
    "role": "evidence",
-   "generatedFromCommit": "2980f924c235f9ed342f8ade80dcc1c23a49fd71"
+   "generatedFromCommit": "6188225f8e02712d770a9dd1bdf559f4a8f42537"
   },
   {
    "filename": "validation-results.v3.schema.json",
