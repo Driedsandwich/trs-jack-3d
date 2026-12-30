@@ -327,12 +327,12 @@
    ]
   }
  },
- "sourceRevision": "ed8fb9ad86b1f3489f3671c047f920908097cd34",
- "generatedAt": "2026-12-29",
+ "sourceRevision": "4ed873ae39f8a8b725fdacd6a0e60286ad0101dc",
+ "generatedAt": "2026-12-30",
  "provenance": {
   "generatorVersion": 4,
-  "generatedFromCommit": "ed8fb9ad86b1f3489f3671c047f920908097cd34",
-  "workingTreeDirty": true,
+  "generatedFromCommit": "4ed873ae39f8a8b725fdacd6a0e60286ad0101dc",
+  "workingTreeDirty": false,
   "revisionOverride": false,
   "artifactKind": "local",
   "inputDigestAlgorithm": "sha256",
@@ -471,7 +471,7 @@
    }
   ],
   "command": "npm run export:half-plug -- --variant \"TRS|JACK-TRRS\"",
-  "artifactDate": "2026-12-29"
+  "artifactDate": "2026-12-30"
  },
  "fullInsertionDepthMm": 14,
  "stepMm": 0.02,
