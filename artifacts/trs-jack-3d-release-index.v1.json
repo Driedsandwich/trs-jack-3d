@@ -4,18 +4,11 @@
  "generatedAt": "2026-12-30",
  "releaseTag": null,
  "releaseCommit": null,
- "evidenceBuiltAtCommit": "6188225f8e02712d770a9dd1bdf559f4a8f42537",
+ "evidenceBuiltAtCommit": "20fd3cac1f92de94ccfe3934d5fad00ae5fbec80",
  "artifactGenerationCommit": "4ed873ae39f8a8b725fdacd6a0e60286ad0101dc",
  "artifactGenerationCommits": [
   {
-   "commit": "4ed873ae39f8a8b725fdacd6a0e60286ad0101dc",
-   "assets": [
-    "half_plug_topology_profile.v3.trs_jack_trrs.json",
-    "half_plug_topology_profile.v3.trs_jack_trs.json"
-   ]
-  },
-  {
-   "commit": "6188225f8e02712d770a9dd1bdf559f4a8f42537",
+   "commit": "20fd3cac1f92de94ccfe3934d5fad00ae5fbec80",
    "assets": [
     "source-input-manifest.json",
     "source-snapshot.v1.json",
@@ -24,11 +17,23 @@
    ]
   },
   {
+   "commit": "4ed873ae39f8a8b725fdacd6a0e60286ad0101dc",
+   "assets": [
+    "half_plug_topology_profile.v3.trs_jack_trrs.json",
+    "half_plug_topology_profile.v3.trs_jack_trs.json"
+   ]
+  },
+  {
+   "commit": "9b87f3dd5b02d5f6d1cf0bfecacb69900287ac4c",
+   "assets": [
+    "test_counts.json"
+   ]
+  },
+  {
    "commit": "ed8fb9ad86b1f3489f3671c047f920908097cd34",
    "assets": [
     "sensitivity.trs_jack_trrs.json",
     "sensitivity.trs_jack_trs.json",
-    "test_counts.json",
     "topology-robustness.trs_jack_trrs.json"
    ]
   }
@@ -126,9 +131,9 @@
   },
   {
    "filename": "source-input-manifest.json",
-   "sha256": "50a32cbf71f9839088a69e4ca8fc98f2410f3d42ef8fe0ee883443cc282f967e",
+   "sha256": "fb69c7da363c4ac2ea3e8c4044a4a8b9f92a1f92a79b72737b10018d4cd438c4",
    "role": "evidence",
-   "generatedFromCommit": "6188225f8e02712d770a9dd1bdf559f4a8f42537"
+   "generatedFromCommit": "20fd3cac1f92de94ccfe3934d5fad00ae5fbec80"
   },
   {
    "filename": "source-input-manifest.v2.schema.json",
@@ -147,9 +152,9 @@
   },
   {
    "filename": "source-snapshot.v1.json",
-   "sha256": "bf315aac901f3be8681b89eb9108d4363fd77cceb6cddf7f6866f331dd500468",
+   "sha256": "357c432e6d26bb378a7b901d6f4ec5ee4eaf2142973a17b3f7564eb7a1c0c0cd",
    "role": "evidence",
-   "generatedFromCommit": "6188225f8e02712d770a9dd1bdf559f4a8f42537"
+   "generatedFromCommit": "20fd3cac1f92de94ccfe3934d5fad00ae5fbec80"
   },
   {
    "filename": "source-snapshot.v1.schema.json",
@@ -158,9 +163,9 @@
   },
   {
    "filename": "source-verification-result.json",
-   "sha256": "bb6b2c9b2bda3762e061cf6569c9f21959805492c83516af92a83f9cae0699b3",
+   "sha256": "74d1142492cde026eec016bf58b3ba786e38ce4f7e1663b1f8d98a29808c382e",
    "role": "evidence",
-   "generatedFromCommit": "6188225f8e02712d770a9dd1bdf559f4a8f42537"
+   "generatedFromCommit": "20fd3cac1f92de94ccfe3934d5fad00ae5fbec80"
   },
   {
    "filename": "source-verification-result.v1.schema.json",
@@ -174,9 +179,9 @@
   },
   {
    "filename": "test_counts.json",
-   "sha256": "ceaa8952a040ee09dd2569cc2f8569c99fdb8135769b1d03ec0e159552849857",
+   "sha256": "2b3b08066893250e1bf880b4dba059d47f33e30dc054327987f3921223502347",
    "role": "evidence",
-   "generatedFromCommit": "ed8fb9ad86b1f3489f3671c047f920908097cd34"
+   "generatedFromCommit": "9b87f3dd5b02d5f6d1cf0bfecacb69900287ac4c"
   },
   {
    "filename": "test-counts.v2.schema.json",
@@ -207,9 +212,9 @@
   },
   {
    "filename": "validation-results.json",
-   "sha256": "88c8540830cd5658f532dcc52c3e4b9c5f92d2d2584cdeb819503f997711ddca",
+   "sha256": "bbc9b489f3a632b49457ebd6dc9e1df3d1737def7c7cb76c54183b70fa811137",
    "role": "evidence",
-   "generatedFromCommit": "6188225f8e02712d770a9dd1bdf559f4a8f42537"
+   "generatedFromCommit": "20fd3cac1f92de94ccfe3934d5fad00ae5fbec80"
   },
   {
    "filename": "validation-results.v3.schema.json",
