@@ -172,7 +172,7 @@
    }
   ]
  },
- "generatedAt": "2026-12-29",
+ "generatedAt": "2026-12-30",
  "note": "npm run test:count で生成。README と UNKNOWNS には件数を書かない (読者に意味が無く、手作業が増えるだけだった)。docs/TEST_RESULTS.md の件数だけをこの artifact と突き合わせる。byFile は npm run check:vacuity の下限としても使う。件数が減る変更は理由を書く。",
  "total": 1509,
  "byFile": {
@@ -226,6 +226,6 @@
  "testCommand": "npx vitest run --reporter=json",
  "runner": "vitest",
  "runnerVersion": "4.1.10",
- "nodeVersion": "v22.24.0",
- "generatedFromCommit": "ed8fb9ad86b1f3489f3671c047f920908097cd34"
+ "nodeVersion": "v22.22.3",
+ "generatedFromCommit": "9b87f3dd5b02d5f6d1cf0bfecacb69900287ac4c"
 }
