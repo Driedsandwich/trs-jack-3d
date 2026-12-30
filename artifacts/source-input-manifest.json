@@ -97,8 +97,8 @@
   ]
  },
  "generatedBy": "npm run release:evidence",
- "generatedAt": "2026-11-07",
- "generatedFromCommit": "2980f924c235f9ed342f8ade80dcc1c23a49fd71",
+ "generatedAt": "2026-12-30",
+ "generatedFromCommit": "20fd3cac1f92de94ccfe3934d5fad00ae5fbec80",
  "purpose": "release asset の provenance.inputFiles[].sha256 を、tag source の実ファイルと独立に検算するための一覧。**この manifest 自身は証明ではない。**GitHub の tag source archive を取得して、ここに並ぶ path の sha256 を自分で計算し、突き合わせること。",
  "inputFilesTotal": 32,
  "inconsistentAcrossArtifacts": 0,
@@ -176,9 +176,9 @@
   {
    "path": "artifacts/sensitivity.trs_jack_trrs.json",
    "role": "sensitivity-input",
-   "recordedSha256": "686fa520590852dc3aecfe37ca988493702c935775bf3e0917cbfd48499cef16",
+   "recordedSha256": "18876ba8e0729711e986a16da839019b5c20a4e5ba784315aa9ded1f957a3f20",
    "consistentAcrossArtifacts": true,
-   "actualSha256AtBuild": "686fa520590852dc3aecfe37ca988493702c935775bf3e0917cbfd48499cef16",
+   "actualSha256AtBuild": "18876ba8e0729711e986a16da839019b5c20a4e5ba784315aa9ded1f957a3f20",
    "matchesWorkingTree": true,
    "consumedBy": [
     "artifacts/half_plug_topology_profile.v3.trs_jack_trrs.json"
@@ -187,9 +187,9 @@
   {
    "path": "artifacts/sensitivity.trs_jack_trs.json",
    "role": "sensitivity-input",
-   "recordedSha256": "e5bc73060a9d7a15bfd6a75a006a3df2618e431d585b43e78fcf21b55064bd62",
+   "recordedSha256": "0f3747668492ea5b99216b70f5013a5cbbb71c33d2b166b78852c9c8c6e670ce",
    "consistentAcrossArtifacts": true,
-   "actualSha256AtBuild": "e5bc73060a9d7a15bfd6a75a006a3df2618e431d585b43e78fcf21b55064bd62",
+   "actualSha256AtBuild": "0f3747668492ea5b99216b70f5013a5cbbb71c33d2b166b78852c9c8c6e670ce",
    "matchesWorkingTree": true,
    "consumedBy": [
     "artifacts/half_plug_topology_profile.v3.trs_jack_trs.json"
@@ -278,9 +278,9 @@
   {
    "path": "scripts/exportHalfPlugProfile.ts",
    "role": "generator",
-   "recordedSha256": "1e2700ced8a6c086609fc75a1bab10534888b12735914b8e34dfeb344ea008a7",
+   "recordedSha256": "569571ac55cea9caf026f9350237cb2822cc8ba858413f3f4d93ab909fa10906",
    "consistentAcrossArtifacts": true,
-   "actualSha256AtBuild": "1e2700ced8a6c086609fc75a1bab10534888b12735914b8e34dfeb344ea008a7",
+   "actualSha256AtBuild": "569571ac55cea9caf026f9350237cb2822cc8ba858413f3f4d93ab909fa10906",
    "matchesWorkingTree": true,
    "consumedBy": [
     "artifacts/half_plug_topology_profile.v3.trs_jack_trrs.json",
@@ -493,9 +493,9 @@
   {
    "path": "src/model/circuit.ts",
    "role": "model-code",
-   "recordedSha256": "bfc407f8921aaf230cc736c6a368f9490d59f0da9acca16dabfbc9ba49ca3025",
+   "recordedSha256": "30151785709deac362196bb5e0bb818901b262bfc202d7805aaad415ae29f89d",
    "consistentAcrossArtifacts": true,
-   "actualSha256AtBuild": "bfc407f8921aaf230cc736c6a368f9490d59f0da9acca16dabfbc9ba49ca3025",
+   "actualSha256AtBuild": "30151785709deac362196bb5e0bb818901b262bfc202d7805aaad415ae29f89d",
    "matchesWorkingTree": true,
    "consumedBy": [
     "artifacts/half_plug_topology_profile.v3.trs_jack_trrs.json",
@@ -508,9 +508,9 @@
   {
    "path": "src/model/contact.ts",
    "role": "model-code",
-   "recordedSha256": "e4a4e78b14fd2f7d1c0148a968617d4eb9c8395ed1f08b4e3eae355d31a4ae67",
+   "recordedSha256": "c07ff61a9b4f00ae5c49a38cffd65474757d071645f754817bb07e6f411bb017",
    "consistentAcrossArtifacts": true,
-   "actualSha256AtBuild": "e4a4e78b14fd2f7d1c0148a968617d4eb9c8395ed1f08b4e3eae355d31a4ae67",
+   "actualSha256AtBuild": "c07ff61a9b4f00ae5c49a38cffd65474757d071645f754817bb07e6f411bb017",
    "matchesWorkingTree": true,
    "consumedBy": [
     "artifacts/half_plug_topology_profile.v3.trs_jack_trrs.json",
@@ -553,9 +553,9 @@
   {
    "path": "src/model/resolve.ts",
    "role": "model-code",
-   "recordedSha256": "73e197830e9c0b5f7e46ffedba781f3689fd8e21fbc73ad63cea955075d1a7cb",
+   "recordedSha256": "e01a400d06442d003249d439e2d36694b5b722d85310ca1d478a124bacf418ac",
    "consistentAcrossArtifacts": true,
-   "actualSha256AtBuild": "73e197830e9c0b5f7e46ffedba781f3689fd8e21fbc73ad63cea955075d1a7cb",
+   "actualSha256AtBuild": "e01a400d06442d003249d439e2d36694b5b722d85310ca1d478a124bacf418ac",
    "matchesWorkingTree": true,
    "consumedBy": [
     "artifacts/half_plug_topology_profile.v3.trs_jack_trrs.json",
@@ -568,9 +568,9 @@
   {
    "path": "src/model/sweep.ts",
    "role": "model-code",
-   "recordedSha256": "bb88036fd8d757e652b66f36861b3b72a4abc6e9fd0f501761c785ff0a5472a4",
+   "recordedSha256": "3d5fb1e6e5baf534d5647a3578f3a69e49842128bf515b4967a054d335546557",
    "consistentAcrossArtifacts": true,
-   "actualSha256AtBuild": "bb88036fd8d757e652b66f36861b3b72a4abc6e9fd0f501761c785ff0a5472a4",
+   "actualSha256AtBuild": "3d5fb1e6e5baf534d5647a3578f3a69e49842128bf515b4967a054d335546557",
    "matchesWorkingTree": true,
    "consumedBy": [
     "artifacts/half_plug_topology_profile.v3.trs_jack_trrs.json",
@@ -583,9 +583,9 @@
   {
    "path": "src/model/topology.ts",
    "role": "model-code",
-   "recordedSha256": "12203873d4c89084734cd4cc2e6de4b139aaa3000bf8651f9bf8c1dd7db5cac9",
+   "recordedSha256": "e1ae09c68a526b6b7588ca5fa1a61388e40ab1d13cb580dbe9349f9805a1dd53",
    "consistentAcrossArtifacts": true,
-   "actualSha256AtBuild": "12203873d4c89084734cd4cc2e6de4b139aaa3000bf8651f9bf8c1dd7db5cac9",
+   "actualSha256AtBuild": "e1ae09c68a526b6b7588ca5fa1a61388e40ab1d13cb580dbe9349f9805a1dd53",
    "matchesWorkingTree": true,
    "consumedBy": [
     "artifacts/half_plug_topology_profile.v3.trs_jack_trrs.json",
@@ -598,9 +598,9 @@
   {
    "path": "src/model/types.ts",
    "role": "model-code",
-   "recordedSha256": "9f4770aad4e05cdf0f3f2a4e3ad4a91992a76b91dac8cbf5a0df4975b3131e70",
+   "recordedSha256": "11feda3fbf6452ad9fcddceac09bac411d1358862a4d3a7df108df0d26b0628e",
    "consistentAcrossArtifacts": true,
-   "actualSha256AtBuild": "9f4770aad4e05cdf0f3f2a4e3ad4a91992a76b91dac8cbf5a0df4975b3131e70",
+   "actualSha256AtBuild": "11feda3fbf6452ad9fcddceac09bac411d1358862a4d3a7df108df0d26b0628e",
    "matchesWorkingTree": true,
    "consumedBy": [
     "artifacts/half_plug_topology_profile.v3.trs_jack_trrs.json",

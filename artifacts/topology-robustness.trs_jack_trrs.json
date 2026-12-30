@@ -171,15 +171,15 @@
  "variantId": "TRS|JACK-TRRS",
  "targetTopologyClass": "ground-open-differential",
  "basis": "MODEL_PARAMETER_SWEEP",
- "generatedFromCommit": "47903ce046ebd658e17b8d7d6e318b3b0767dba2",
+ "generatedFromCommit": "ed8fb9ad86b1f3489f3671c047f920908097cd34",
  "provenance": {
   "generatorVersion": 4,
-  "generatedFromCommit": "47903ce046ebd658e17b8d7d6e318b3b0767dba2",
-  "workingTreeDirty": false,
+  "generatedFromCommit": "ed8fb9ad86b1f3489f3671c047f920908097cd34",
+  "workingTreeDirty": true,
   "revisionOverride": false,
-  "artifactKind": "release",
+  "artifactKind": "local",
   "inputDigestAlgorithm": "sha256",
-  "inputDigest": "0f541a5461d7339d36397756d07948d87c7f5eb62990f69e31c59bcfd93f3613",
+  "inputDigest": "7cb5329d76783c0793b4293da84af0842fbba9a80daf6ac75a2758929dd97930",
   "inputDigestScope": "先頭に \"setting  <key>=<value>\" を key 昇順で 4 行置き、続けて inputFiles を path の昇順に並べ、\"<sha256>  <path>\" を改行で連結した文字列の sha256。setting 行は**ファイルに現れない variant 固有の設定**で、これが無いと variant 間で digest が同一になる。**生成される artifact 自身は含まない。**",
   "inputSettings": {
    "variantId": "TRS|JACK-TRRS",
@@ -275,12 +275,12 @@
    },
    {
     "path": "src/model/circuit.ts",
-    "sha256": "bfc407f8921aaf230cc736c6a368f9490d59f0da9acca16dabfbc9ba49ca3025",
+    "sha256": "30151785709deac362196bb5e0bb818901b262bfc202d7805aaad415ae29f89d",
     "role": "model-code"
    },
    {
     "path": "src/model/contact.ts",
-    "sha256": "e4a4e78b14fd2f7d1c0148a968617d4eb9c8395ed1f08b4e3eae355d31a4ae67",
+    "sha256": "c07ff61a9b4f00ae5c49a38cffd65474757d071645f754817bb07e6f411bb017",
     "role": "model-code"
    },
    {
@@ -295,29 +295,29 @@
    },
    {
     "path": "src/model/resolve.ts",
-    "sha256": "73e197830e9c0b5f7e46ffedba781f3689fd8e21fbc73ad63cea955075d1a7cb",
+    "sha256": "e01a400d06442d003249d439e2d36694b5b722d85310ca1d478a124bacf418ac",
     "role": "model-code"
    },
    {
     "path": "src/model/sweep.ts",
-    "sha256": "bb88036fd8d757e652b66f36861b3b72a4abc6e9fd0f501761c785ff0a5472a4",
+    "sha256": "3d5fb1e6e5baf534d5647a3578f3a69e49842128bf515b4967a054d335546557",
     "role": "model-code"
    },
    {
     "path": "src/model/topology.ts",
-    "sha256": "12203873d4c89084734cd4cc2e6de4b139aaa3000bf8651f9bf8c1dd7db5cac9",
+    "sha256": "e1ae09c68a526b6b7588ca5fa1a61388e40ab1d13cb580dbe9349f9805a1dd53",
     "role": "model-code"
    },
    {
     "path": "src/model/types.ts",
-    "sha256": "9f4770aad4e05cdf0f3f2a4e3ad4a91992a76b91dac8cbf5a0df4975b3131e70",
+    "sha256": "11feda3fbf6452ad9fcddceac09bac411d1358862a4d3a7df108df0d26b0628e",
     "role": "model-code"
    }
   ],
-  "command": "npm run search:robustness -- --release",
-  "artifactDate": "2026-11-07"
+  "command": "npm run search:robustness",
+  "artifactDate": "2026-12-29"
  },
- "generatedAt": "2026-11-07",
+ "generatedAt": "2026-12-29",
  "stepMm": 0.02,
  "sweptParameters": [
   "beamOffset",

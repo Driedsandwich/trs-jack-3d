@@ -64,6 +64,8 @@ function ContactMarkers() {
   const model = useModel()
   const ev = useEvaluation()
   const glow = useAppStore((s) => s.glowContacts)
+  const wear = useAppStore((s) => s.faults.wear)
+  const explode = useAppStore((s) => s.explodeAmount)
   const ref = useRef<THREE.Group>(null)
 
   // 不安定接触は脈動させる (色だけに依存しない表現)
@@ -84,7 +86,7 @@ function ContactMarkers() {
     <group ref={ref} name="contact-markers">
       {ev.contacts.map((c) => {
         const jc = model.jack.contacts.find((x) => x.id === c.contactId)!
-        const r = jc.freeRadiusMm + c.deflectionMm
+        const r = jc.freeRadiusMm + model.contactCfg.wearRadiusGainMm * wear + c.deflectionMm + explode * 5
         const a = (jc.angularPositionDeg * Math.PI) / 180
         return (
           <mesh
@@ -119,6 +121,7 @@ function DimensionOverlay() {
   const R = model.plug.bodyRadiusMm
   const full = model.fullDepthMm
   const yTop = 6.5
+  const diameterLabelY = Math.max(R, model.jack.housing.heightMm - model.jack.housing.axisHeightFromPcbMm) + 0.45
 
   const dim = (
     key: string,
@@ -160,18 +163,18 @@ function DimensionOverlay() {
       />
       <Text
         font={LABEL_FONT}
-        position={[depthMm - L / 2, -R - 1.0, 0]}
+        position={[depthMm - L / 2, diameterLabelY, 0]}
         fontSize={0.7}
         color="#38bdf8"
         anchorX="center"
-        anchorY="top"
+        anchorY="bottom"
         outlineWidth={0.05}
         outlineColor="#0b1220"
       >
         {`φ${model.plug.bodyDiameterMm.toFixed(2)} mm`}
       </Text>
       {/* 接点の軸位置 */}
-      {model.jack.contacts.map((c) => (
+      {model.jack.contacts.map((c, i) => (
         <group key={c.id}>
           <Line
             points={[[c.axialCenterMm, -6.5, 0], [c.axialCenterMm, -4.5, 0]]}
@@ -183,7 +186,7 @@ function DimensionOverlay() {
           />
           <Text
         font={LABEL_FONT}
-            position={[c.axialCenterMm, -6.8, 0]}
+            position={[c.axialCenterMm, -6.8 - (i % 2), 0]}
             fontSize={0.55}
             color="#94a3b8"
             anchorX="center"

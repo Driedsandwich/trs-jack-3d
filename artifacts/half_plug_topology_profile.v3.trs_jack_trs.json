@@ -288,7 +288,7 @@
    }
   ]
  },
- "profileId": "trs-jack-3d:TRS|JACK-TRS:a78b4cf0fa3d",
+ "profileId": "trs-jack-3d:TRS|JACK-TRS:4d7100507a48",
  "variantId": "TRS|JACK-TRS",
  "plug": {
   "id": "PLUG-TRS",
@@ -323,16 +323,16 @@
    "constructedFrom": []
   }
  },
- "sourceRevision": "ccdb0109a7663fa474e77f9812a45d5748e0765c",
- "generatedAt": "2026-11-07",
+ "sourceRevision": "4ed873ae39f8a8b725fdacd6a0e60286ad0101dc",
+ "generatedAt": "2026-12-30",
  "provenance": {
   "generatorVersion": 4,
-  "generatedFromCommit": "ccdb0109a7663fa474e77f9812a45d5748e0765c",
+  "generatedFromCommit": "4ed873ae39f8a8b725fdacd6a0e60286ad0101dc",
   "workingTreeDirty": false,
   "revisionOverride": false,
-  "artifactKind": "release",
+  "artifactKind": "local",
   "inputDigestAlgorithm": "sha256",
-  "inputDigest": "a78b4cf0fa3db79dc158c31feb7c68ace35d34406f6eac9da960fac0fa511b6a",
+  "inputDigest": "4d7100507a48e33cb80dd2dcdb8c2d05595bcdbf6d46c3b503efb842c742a706",
   "inputDigestScope": "inputFiles を path の昇順に並べ、\"<sha256>  <path>\" を改行で連結した文字列の sha256。variant は含まない (profileId 側が持つ)。**生成される artifact 自身は含まない。**",
   "inputFiles": [
    {
@@ -342,7 +342,7 @@
    },
    {
     "path": "artifacts/sensitivity.trs_jack_trs.json",
-    "sha256": "e5bc73060a9d7a15bfd6a75a006a3df2618e431d585b43e78fcf21b55064bd62",
+    "sha256": "0f3747668492ea5b99216b70f5013a5cbbb71c33d2b166b78852c9c8c6e670ce",
     "role": "sensitivity-input"
    },
    {
@@ -367,7 +367,7 @@
    },
    {
     "path": "scripts/exportHalfPlugProfile.ts",
-    "sha256": "1e2700ced8a6c086609fc75a1bab10534888b12735914b8e34dfeb344ea008a7",
+    "sha256": "569571ac55cea9caf026f9350237cb2822cc8ba858413f3f4d93ab909fa10906",
     "role": "generator"
    },
    {
@@ -432,12 +432,12 @@
    },
    {
     "path": "src/model/circuit.ts",
-    "sha256": "bfc407f8921aaf230cc736c6a368f9490d59f0da9acca16dabfbc9ba49ca3025",
+    "sha256": "30151785709deac362196bb5e0bb818901b262bfc202d7805aaad415ae29f89d",
     "role": "model-code"
    },
    {
     "path": "src/model/contact.ts",
-    "sha256": "e4a4e78b14fd2f7d1c0148a968617d4eb9c8395ed1f08b4e3eae355d31a4ae67",
+    "sha256": "c07ff61a9b4f00ae5c49a38cffd65474757d071645f754817bb07e6f411bb017",
     "role": "model-code"
    },
    {
@@ -452,27 +452,27 @@
    },
    {
     "path": "src/model/resolve.ts",
-    "sha256": "73e197830e9c0b5f7e46ffedba781f3689fd8e21fbc73ad63cea955075d1a7cb",
+    "sha256": "e01a400d06442d003249d439e2d36694b5b722d85310ca1d478a124bacf418ac",
     "role": "model-code"
    },
    {
     "path": "src/model/sweep.ts",
-    "sha256": "bb88036fd8d757e652b66f36861b3b72a4abc6e9fd0f501761c785ff0a5472a4",
+    "sha256": "3d5fb1e6e5baf534d5647a3578f3a69e49842128bf515b4967a054d335546557",
     "role": "model-code"
    },
    {
     "path": "src/model/topology.ts",
-    "sha256": "12203873d4c89084734cd4cc2e6de4b139aaa3000bf8651f9bf8c1dd7db5cac9",
+    "sha256": "e1ae09c68a526b6b7588ca5fa1a61388e40ab1d13cb580dbe9349f9805a1dd53",
     "role": "model-code"
    },
    {
     "path": "src/model/types.ts",
-    "sha256": "9f4770aad4e05cdf0f3f2a4e3ad4a91992a76b91dac8cbf5a0df4975b3131e70",
+    "sha256": "11feda3fbf6452ad9fcddceac09bac411d1358862a4d3a7df108df0d26b0628e",
     "role": "model-code"
    }
   ],
-  "command": "npm run export:half-plug -- --variant \"TRS|JACK-TRS\" --release",
-  "artifactDate": "2026-11-07"
+  "command": "npm run export:half-plug -- --variant \"TRS|JACK-TRS\"",
+  "artifactDate": "2026-12-30"
  },
  "fullInsertionDepthMm": 14,
  "stepMm": 0.02,
@@ -1664,10 +1664,6 @@
      "TERM:T2"
     ],
     [
-     "SPRING:JC_RING",
-     "TERM:T4"
-    ],
-    [
      "SPRING:JC_SLEEVE",
      "PLUG:TIP"
     ],
@@ -1793,10 +1789,6 @@
      "TERM:T2"
     ],
     [
-     "SPRING:JC_RING",
-     "TERM:T4"
-    ],
-    [
      "SPRING:JC_SLEEVE",
      "TERM:T1"
     ],
@@ -1919,10 +1911,6 @@
     [
      "SPRING:JC_RING",
      "TERM:T2"
-    ],
-    [
-     "SPRING:JC_RING",
-     "TERM:T4"
     ],
     [
      "SPRING:JC_SLEEVE",
@@ -2695,10 +2683,6 @@
      "TERM:T2"
     ],
     [
-     "SPRING:JC_RING",
-     "TERM:T4"
-    ],
-    [
      "SPRING:JC_SLEEVE",
      "PLUG:RING"
     ],
@@ -2828,10 +2812,6 @@
     [
      "SPRING:JC_RING",
      "TERM:T2"
-    ],
-    [
-     "SPRING:JC_RING",
-     "TERM:T4"
     ],
     [
      "SPRING:JC_SLEEVE",
@@ -2972,10 +2952,6 @@
      "TERM:T2"
     ],
     [
-     "SPRING:JC_RING",
-     "TERM:T4"
-    ],
-    [
      "SPRING:JC_SLEEVE",
      "PLUG:SLEEVE"
     ],
@@ -3112,10 +3088,6 @@
      "TERM:T2"
     ],
     [
-     "SPRING:JC_RING",
-     "TERM:T4"
-    ],
-    [
      "SPRING:JC_SLEEVE",
      "PLUG:SLEEVE"
     ],
@@ -3130,10 +3102,6 @@
     [
      "SPRING:JC_TIP",
      "TERM:T3"
-    ],
-    [
-     "SPRING:JC_TIP",
-     "TERM:T5"
     ]
    ],
    "circuitNets": [
@@ -3246,10 +3214,6 @@
      "TERM:T2"
     ],
     [
-     "SPRING:JC_RING",
-     "TERM:T4"
-    ],
-    [
      "SPRING:JC_SLEEVE",
      "PLUG:SLEEVE"
     ],
@@ -3264,10 +3228,6 @@
     [
      "SPRING:JC_TIP",
      "TERM:T3"
-    ],
-    [
-     "SPRING:JC_TIP",
-     "TERM:T5"
     ]
    ],
    "circuitNets": [
@@ -3388,10 +3348,6 @@
      "TERM:T2"
     ],
     [
-     "SPRING:JC_RING",
-     "TERM:T4"
-    ],
-    [
      "SPRING:JC_SLEEVE",
      "PLUG:SLEEVE"
     ],
@@ -3406,10 +3362,6 @@
     [
      "SPRING:JC_TIP",
      "TERM:T3"
-    ],
-    [
-     "SPRING:JC_TIP",
-     "TERM:T5"
     ]
    ],
    "circuitNets": [
@@ -4058,8 +4010,8 @@
     "jack.contact.sleeve.axialCenter",
     "jack.contact.sleeve.padWidth"
    ],
-   "generatedFromCommit": "47903ce046ebd658e17b8d7d6e318b3b0767dba2",
-   "inputDigest": "79fae760e6a3706f2e9d8d6e2a51293c436641fe3fe3dbdf17957b1abbd00815",
+   "generatedFromCommit": "ed8fb9ad86b1f3489f3671c047f920908097cd34",
+   "inputDigest": "8f02ba4254a0c9499d5962396022a53cd99ed1dc8f2e5bd8de6e10e5bbc5317c",
    "configurationsUsable": 869,
    "shippedInsideSweptRange": true
   },

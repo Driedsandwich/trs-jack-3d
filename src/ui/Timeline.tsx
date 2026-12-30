@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { useAppStore, useModel } from '../store/useAppStore'
 import { useSweep } from '../store/useEvaluation'
-import { classifyFromEvaluation } from '../model/topology'
 import type { InsertionEvent } from '../model/types'
 
 const SEV_COLOR: Record<InsertionEvent['severity'], string> = {
@@ -20,29 +19,23 @@ export function Timeline() {
   const model = useModel()
   const depthMm = useAppStore((s) => s.depthMm)
   const setDepth = useAppStore((s) => s.setDepth)
-  const faults = useAppStore((s) => s.faults)
   const { events } = useSweep(0.05)
   const [showAll, setShowAll] = useState(false)
   const barRef = useRef<HTMLDivElement>(null)
 
-  const min = -(model.plug.fingerLengthMm + 1)
+  const min = model.clampDepth(-Infinity)
   const max = model.fullDepthMm
   const toPct = (mm: number) => ((mm - min) / (max - min)) * 100
 
-  const displayEvents = useMemo(() => events.map((event): InsertionEvent => {
-    if (event.kind !== 'ALL_SIGNALS_CORRECT') return event
-    const evaluation = model.evaluate(event.depthMm, faults)
-    const topology = classifyFromEvaluation(model.jack.terminals, model.plug.netFunctions, evaluation)
-    if (topology.topologyClass !== 'wrong-conductor') return event
-    return {
-      ...event,
-      label: '接点の位置は一致・配線の規格が違う',
-      detail: 'マイクと帰線 (GND) の並びが逆です。',
-      severity: 'warn',
-    }
-  }), [events, model, faults])
-  const major = useMemo(() => pickMajor(displayEvents), [displayEvents])
-  const shown = showAll ? displayEvents : major
+  const major = useMemo(() => pickMajor(events), [events])
+  const shown = showAll ? events : major
+  // 同じ深さに複数の事象がある。横位置は動かさず、縦に分けて全ての印を残す。
+  const lanes = new Map<number, InsertionEvent[]>()
+  for (const event of shown) {
+    const lane = lanes.get(event.depthMm) ?? []
+    lane.push(event)
+    lanes.set(event.depthMm, lane)
+  }
 
   const onBarClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = barRef.current?.getBoundingClientRect()
@@ -63,18 +56,27 @@ export function Timeline() {
       <div className="timeline" ref={barRef} onClick={onBarClick} role="slider"
            aria-label="挿入経路タイムライン" aria-valuenow={depthMm} aria-valuemin={min} aria-valuemax={max}
            tabIndex={0}>
-        {shown.map((e, i) => (
-          <div
-            key={`${e.kind}-${e.depthMm}-${i}`}
-            className="tick"
-            style={{ left: `${toPct(e.depthMm)}%`, background: SEV_COLOR[e.severity] }}
-            title={`${e.depthMm.toFixed(2)}mm — ${e.label}`}
-          />
-        ))}
         <div className="cursor" style={{ left: `${toPct(depthMm)}%` }} />
+        {shown.map((e, i) => {
+          const lane = lanes.get(e.depthMm)!
+          const slot = lane.indexOf(e)
+          return (
+            <div
+              key={`${e.kind}-${e.depthMm}-${i}`}
+              className="tick"
+              style={{
+                left: `${toPct(e.depthMm)}%`,
+                top: `calc(3px + (100% - 21px) * ${slot / lane.length})`,
+                height: `calc((100% - 21px) / ${lane.length})`,
+                background: SEV_COLOR[e.severity],
+              }}
+              title={`${e.depthMm.toFixed(2)}mm — ${e.label}`}
+            />
+          )
+        })}
         <div className="axis">
           <span>{min.toFixed(0)}</span>
-          <span>0</span>
+          <span style={{ position: 'absolute', left: `${toPct(0)}%`, transform: 'translateX(-50%)' }}>0</span>
           <span>{max.toFixed(1)} mm</span>
         </div>
       </div>

@@ -74,6 +74,11 @@ TRS×TRRS profile では `all-expected-functions-match` が **13.52 mm から**�
 **`ALL_EXPECTED_FUNCTIONS_MATCH`**（機器が期待する全機能が正しい導体に届いた）だけで、
 **プラグの肩がジャックへ当たったことではありません。**
 
+プラグとジャックの両方にマイクがある構成では、マイク端子が正しい導体に届くことも全機能一致の条件です。
+CTIA 配線のジャックで OMTP プラグの接点位置が揃うと、イベントは `WIRING_MISMATCH` になります。
+
+`circuitEdges` はその深度で導通している経路を表します。開いたスイッチの状態は `breakStates` で読めます。
+
 UI で「物理的に完全に挿さっている」と表示しないでください。
 機械的な完了を見たい場合は `nominalEndMm === fullInsertionDepthMm` で判定します。
 

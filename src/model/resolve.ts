@@ -272,6 +272,7 @@ export interface ResolvedJack {
     heightMm: number
     depthMm: number
     axisHeightFromPcbMm: number
+    axisOffsetFromEdgeMm: number
   }
   contacts: ResolvedJackContact[]
   terminals: ResolvedJackTerminal[]
@@ -366,6 +367,9 @@ export function resolveJack(def: JackModelDef, dims: Dimensions): ResolvedJack {
   }
 
   const h = def.housing
+  const width = dims.num(h.width)
+  const axisOffsetKey = 'jack.housing.axisOffsetFromEdge'
+  const fourPole = def.contacts.some((c) => c.expectedSegment === 'RING2')
   return {
     partNumber: def.partNumber,
     manufacturer: def.manufacturer,
@@ -375,10 +379,11 @@ export function resolveJack(def: JackModelDef, dims: Dimensions): ResolvedJack {
     noseLengthMm: dims.num(def.noseLength),
     nutDiameterMm: dims.num(def.nutDiameter),
     housing: {
-      widthMm: dims.num(h.width),
+      widthMm: width,
       heightMm: dims.num(h.height),
       depthMm: dims.num(h.depth),
       axisHeightFromPcbMm: dims.num(h.axisHeightFromPcb),
+      axisOffsetFromEdgeMm: dims.has(axisOffsetKey) ? dims.num(axisOffsetKey) : width / 2,
     },
     contacts,
     // 端子の実位置 (jack.pinN.axial / .lateral) を載せる。
@@ -386,6 +391,11 @@ export function resolveJack(def: JackModelDef, dims: Dimensions): ResolvedJack {
     // Tip 接点は 270deg」という角度導出を画面で確かめられない。
     terminals: def.terminals.map((t) => {
       const num = t.pin
+      // 4 極の基板は別部品。同じピン番号の 3 極の寸法を使わない。
+      if (fourPole) {
+        const key = `trrs.jack.terminal.p${num}.axialCenter`
+        return { ...t, axialMm: num && dims.has(key) ? dims.num(key) : null, lateralMm: null }
+      }
       const get = (suffix: string): number | null => {
         if (!num) return null
         try {

@@ -5,7 +5,7 @@
  */
 
 import type { TrsModel } from './engine'
-import type { BreakState, ContactState, FaultParams, Grade, InsertionEvent } from './types'
+import type { BreakState, ContactState, FaultParams, Grade, InsertionEvent, PlugNet } from './types'
 import { DEFAULT_FAULTS } from './contact'
 
 export interface SweepContactRow {
@@ -13,7 +13,7 @@ export interface SweepContactRow {
   /** 接点パッドが重なっているセグメント id (幅の大きい順) */
   touchingSegments: string[]
   /** 導通していると判定したプラグ導体 */
-  connectedNets: string[]
+  connectedNets: PlugNet[]
   state: ContactState
   breakState: BreakState | null
   quality: number
@@ -162,12 +162,27 @@ export function extractEvents(model: TrsModel, rows: SweepRow[]): InsertionEvent
       return c.state === 'CLOSED' && c.connectedNets.length === 1 && c.connectedNets[0] === expected
     })
     if (allCorrect) {
+      // 接点位置が一致しても CTIA と OMTP は帰線とマイクが逆になる。
+      // 各接点が単一の導体に安定接触した行なので、端子の役割と直接照合できる。
+      const mismatches = row.contacts.flatMap((c) => {
+        const jc = model.jack.contacts.find((x) => x.id === c.contactId)!
+        const role = model.jack.terminals.find((t) => t.id === jc.terminalId)?.signalRole
+        const actual = model.plug.netFunctions[c.connectedNets[0]]
+        return role && role !== actual ? [{ role, actual }] : []
+      })
+      const wired = mismatches.length === 0
+      const swapped = mismatches.some(({ role, actual }) => role === 'GND' && actual === 'MIC') &&
+        mismatches.some(({ role, actual }) => role === 'MIC' && actual === 'GND')
       push(
-        'ALL_SIGNALS_CORRECT',
+        wired ? 'ALL_SIGNALS_CORRECT' : 'WIRING_MISMATCH',
         row.depthMm,
-        '全接点が正規接続',
-        'Tip/Ring/Sleeve の全てが対応する導体に安定接触した',
-        'ok',
+        wired ? '全接点が正規接続' : '接点の位置は一致・配線の規格が違う',
+        wired
+          ? 'すべての接点が対応する導体に安定接触した'
+          : swapped
+            ? 'マイクと帰線 (GND) の並びが逆です。'
+            : '一部の端子が、期待する機能とは異なる導体に接続しています。',
+        wired ? 'ok' : 'warn',
       )
     }
     prev = row

@@ -41,6 +41,7 @@ export function Plug({ onPointerDown }: { onPointerDown?: (e: unknown) => void }
   const ev = useEvaluation()
 
   const segs = useMemo(() => buildPlugSegments(model.plug), [model])
+  const segmentShift = (mid: number) => -explode * (mid / model.plug.fingerLengthMm) * 6
   const handle = useMemo(() => buildPlugHandle(model.plug), [model])
 
   // プラグ先端が X = depthMm に来るように、プラグ座標 s を X = depthMm - s に写す。
@@ -78,9 +79,8 @@ export function Plug({ onPointerDown }: { onPointerDown?: (e: unknown) => void }
         })
         // 分解表示: セグメントを軸方向に広げる
         const mid = (segment.startMm + segment.endMm) / 2
-        const ex = explode * (mid / model.plug.fingerLengthMm) * 6
         return (
-          <mesh key={segment.id} geometry={geometry} position={[-ex, 0, 0]} name={`plug-${segment.id}`}>
+          <mesh key={segment.id} geometry={geometry} position={[segmentShift(mid), 0, 0]} name={`plug-${segment.id}`}>
             <meshStandardMaterial {...props} side={THREE.DoubleSide} />
           </mesh>
         )
@@ -120,7 +120,7 @@ export function Plug({ onPointerDown }: { onPointerDown?: (e: unknown) => void }
               <Text
         font={LABEL_FONT}
                 key={`lbl-${segment.id}`}
-                position={[-mid, -(model.plug.bodyRadiusMm + 1.4), 0]}
+                position={[segmentShift(mid) - mid, -(model.plug.bodyRadiusMm + 1.4), 0]}
                 fontSize={0.85}
                 color="#e2e8f0"
                 anchorX="center"

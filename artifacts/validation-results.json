@@ -87,8 +87,8 @@
   ]
  },
  "generatedBy": "npm run release:evidence",
- "generatedAt": "2026-11-07",
- "generatedFromCommit": "2980f924c235f9ed342f8ade80dcc1c23a49fd71",
+ "generatedAt": "2026-12-30",
+ "generatedFromCommit": "20fd3cac1f92de94ccfe3934d5fad00ae5fbec80",
  "command": "npm run validate:profiles",
  "targetsTotal": 14,
  "targetsPassed": 14,
@@ -97,14 +97,14 @@
  "releaseReadinessStatus": "READY",
  "releaseReadinessReasons": [],
  "testEvidence": {
-  "total": 1491,
+  "total": 1509,
   "failed": 0,
   "skipped": 0,
   "exitCode": 0,
   "allPassed": true,
-  "testCountsSha256": "e65a527d38cc83c0e3e720a6bb79d51efc6a33a8e1df47ff844983b974ccec8b",
-  "testCountsGeneratedFromCommit": "2980f924c235f9ed342f8ade80dcc1c23a49fd71",
-  "testCountsGeneratedAt": "2026-11-07"
+  "testCountsSha256": "2b3b08066893250e1bf880b4dba059d47f33e30dc054327987f3921223502347",
+  "testCountsGeneratedFromCommit": "9b87f3dd5b02d5f6d1cf0bfecacb69900287ac4c",
+  "testCountsGeneratedAt": "2026-12-30"
  },
  "distributedTargets": 10,
  "sourceOnlyTargets": 4,

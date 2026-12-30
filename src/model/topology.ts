@@ -172,6 +172,9 @@ export function classifyElectricalTopology(input: TopologyInput): TopologyClassi
 
   // --- 帰線が浮いている ----------------------------------------------------
   if (!gOk && gndNets.length === 0) {
+    // マイク端子だけの誤接触には音声経路がないが、電気的には接続がある。
+    if (!lNets.length && !rNets.length && micNets.length && !okFor(micNets, 'MIC'))
+      return out('wrong-conductor', 'CONTACT_ON_UNEXPECTED_CONDUCTOR')
     // **ここが 5 か所に複製されていた判定である。**
     // L と R が別々の導体に 1 本ずつ届いていれば、左右の差分が残りうる。
     if (lNets.length === 1 && rNets.length === 1 && lNets[0] !== rNets[0])
@@ -190,6 +193,9 @@ export function classifyElectricalTopology(input: TopologyInput): TopologyClassi
     )
     if (!gndConductorReached && gndNets.some((n) => netFunctions[n] === 'MIC'))
       return out('ground-open-nondifferential', 'RETURN_ROUTED_THROUGH_MIC_ELEMENT')
+    // 両側がマイクを持つときは 4 番目の機能も照合する。3 極との混挿は従来どおり。
+    if (gOk && hasTerminal('MIC') && Object.values(netFunctions).includes('MIC') && !okFor(micNets, 'MIC'))
+      return out('wrong-conductor', micNets.length ? 'CONTACT_ON_UNEXPECTED_CONDUCTOR' : 'MIC_NOT_REACHED')
     if (gOk) return out('all-expected-functions-match', 'ALL_EXPECTED_FUNCTIONS_MATCH')
   }
 

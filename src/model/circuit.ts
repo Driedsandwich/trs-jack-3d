@@ -196,6 +196,8 @@ export function predictAcoustic(
 
   const micT = termFor('MIC')
   const micNets = reach(micT?.id)
+  const returnNet = Object.keys(plug.netFunctions).find((n) => plug.netFunctions[n as PlugNet] === 'GND')
+  const returnName = returnNet === 'RING2' ? 'Ring2' : 'Sleeve'
 
   // 「正しく届いている」= 届いた導体がちょうど 1 つで、その機能が期待どおり
   const okFor = (nets: PlugNet[], want: SignalFunction) =>
@@ -221,7 +223,10 @@ export function predictAcoustic(
   })
 
   if (!anyConnection) {
-    return mk('SILENT', '無音', 'ジャック端子とプラグ導体がどこも導通していない', 'bad')
+    const detail = micNets.length
+      ? 'マイク端子だけが導通しており、左右の音声経路がない'
+      : 'ジャック端子とプラグ導体がどこも導通していない'
+    return mk('SILENT', '無音', detail, 'bad')
   }
 
   if (!gOk && gNets.length === 0) {
@@ -238,7 +243,7 @@ export function predictAcoustic(
       return mk(
         'DIFFERENCE_SIGNAL',
         '共通帰線断 (左右差分が残る)',
-        '帰線がプラグ Sleeve に届いていない。左右のドライバが直列になり、' +
+        `帰線がプラグ ${returnName} に届いていない。左右のドライバが直列になり、` +
           '音量が大きく落ちたうえで左右の差分成分だけが聞こえる状態になり得る',
         'bad',
       )
@@ -302,7 +307,7 @@ export function predictAcoustic(
           'GROUND_OPEN',
           '帰線がマイク線経由になる (音量が大きく落ちる)',
           '4極プラグを3極ジャックへ挿した状態。左右の信号は正しい導体に届いているが、' +
-            'プラグ側で帰線を担う導体 (Ring2) がどの接点にも触れていない。' +
+            `プラグ側で帰線を担う導体 (${returnName}) がどの接点にも触れていない。` +
             'ドライバの帰り道はヘッドセット内部のマイク素子を経由することになり、' +
             'マイクの直流抵抗 (数 kΩ) がドライバ (16〜32 Ω) と直列に入るため音量が大きく落ちる。' +
             'マイクも働かない。※実機はこの状態を検出して内部で結線を切り替えることがある',
@@ -354,7 +359,7 @@ export function predictAcoustic(
     return mk(
       'LR_SHORTED',
       `帰線が信号導体 (${wrong.join(', ')}) に接触`,
-      '共通帰線用の接点が、本来の Sleeve ではなく信号側の導体に触れている。' +
+      `共通帰線用の接点が、本来の ${returnName} ではなく信号側の導体に触れている。` +
         'そのチャンネルの出力が帰線に落ちるため、アンプにとっては出力短絡に近い状態になる',
       'bad',
     )
